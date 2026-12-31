@@ -1,0 +1,49 @@
+file_name,status,awb_number,weight,length,breadth,height,confidence,message
+14408950474332-20250610012111_jpg.rf.rBlISMyqxWJ5LC0CMZSe.jpg,SUCCESS,14408950474332,0.72 kg,15.5 cm,20.9 cm,6.6 cm,71,
+14408952900191-20250629002618_jpg.rf.IyeNSt0u57RhPH5udeuF.jpg,SUCCESS,14408952900191,1.16 kg,15 cm,20.9 cm,16.9 cm,74,
+90148583000_jpg.rf.RGUrq1G69zk74rNe9Coy.jpg,SUCCESS,90148583000,1.19 kg,18.3 cm,27.9 cm,17.2 cm,86,
+90150050115_jpg.rf.FyfLcjYNJDEEUyZeOHQO.jpg,SUCCESS,90150050115,1.1 kg,19 cm,18.4 cm,17.8 cm,76,
+90150050340_jpg.rf.XxT7CPbNmzOOIY9FAtV4.jpg,SUCCESS,90150050340,0.7 kg,17.6 cm,28 cm,16.8 cm,85,
+90150051412_jpg.rf.vrdnqcGM0Uj9UDACqHC2.jpg,SUCCESS,90150051412,0.74 kg,16.8 cm,28.3 cm,17.4 cm,81,
+Different format belongs to Ekart_png.rf.BsrAfLLTmAOXMTQQp6zB.png,SUCCESS,PROC00C0316077,0.62 kg,,,,50,
+Dimensions and Image in different format_png.rf.CAbu5W6dBxxQmO8GVX0e.png,SUCCESS,19108610769602,2320 g,39 cm,28.5 cm,29 cm,90,
+Dimensions has no LBH words_Dimensions in mm_png.rf.A6aDdlLgyOHHCkLnmfAP.png,SUCCESS,19108610787894,,208 mm,148 mm,163 mm,74,
+Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png,PARTIAL_PARCEL,19108610817924,1190 g,213 mm,148 mm,178 mm,76,Parcel is cut off by the frame or only partly visible
+Image with worker hand on it_png.rf.BIEVZtagxVrux0bDKfYR.png,SUCCESS,152880180157016,0.42 kg,15.5 cm,11.1 cm,7.7 cm,60,
+LBH concetenated with dimensions_Also dimensions in mm_ Example L038_png.rf.ZMYTAIvfNYTsq4mkcuOf.png,SUCCESS,31049516469061,1250 g,318 mm,44 mm,314 mm,48,
+LXBXH format dimensions_png.rf.kvkAhbcWrofLPb2CsqYj.png,PARTIAL_PARCEL,1440898294644,0.76 kg,,,,44,Parcel is cut off by the frame or only partly visible
+Multiple shipment packets in single sorter images_png.rf.CItY4df8qqgsLt5AchtU.png,PARTIAL_PARCEL,31049520637826,0.72 kg,59.1 cm,38 cm,16.8 cm,57,Parcel is cut off by the frame or only partly visible
+No Shipment packet captured_png.rf.1VvRtdnwIQAHs1Q83pHV.png,NO_PARCEL,,,,,,90,No parcel-sized object detected in the frame
+One more Ekart Format_png.rf.RjFc1ZG8LMmkelg5D2W8.png,SUCCESS,473362_473362-S203019,70 kg,24.6 cm,48.6 cm,12.5 cm,83,
+Shipment showing LBH values as 00_png.rf.RjUz8FS62U9fGgE7Kt4s.png,SUCCESS,FROCEOOTENID,,,,,51,
+Test in red color_png.rf.mhBudpH2mZ2NBKAb8Siv.png,SUCCESS,77846471776,0.45 kg,23.2 cm,11.9 cm,12 cm,60,
+multiple_shipment_jpeg.rf.wjB2TEOrRVqaHvcLfCY4.jpeg,SUCCESS,77886979726,1.25 kg,35.9 cm,26.7 cm,12.4 cm,79,
+weight_image_19106721739932_1753249641009_jpg.rf.S2qqBVEpyacsRh72MWTs.jpg,NO_PARCEL,,,,,,80,No parcel-sized object detected in the frame
+weight_image_19106721740072_1753072231963_jpg.rf.VKeVyqVe4JaXHvHllnhb.jpg,SUCCESS,19106721740072,0.62 kg,40 cm,37 cm,12.8 cm,86,
+weight_image_19106721741063_1753100291293_jpg.rf.qdDMkWX6Mc8FNyNSsq6c.jpg,SUCCESS,19106721741063,0.72 kg,32.2 cm,21.4 cm,11.5 cm,78,
+weight_image_19106721744493_1753155100459_jpg.rf.zEgx7vdgfqUNrMmUv2qH.jpg,SUCCESS,19106721744493,0.78 kg,34.4 cm,23.1 cm,7.4 cm,66,
+weight_image_19106721744913_1753333837002_jpg.rf.rHHy3VRUmhjjVckToRNt.jpg,SUCCESS,19106721744913,0.27 kg,32.2 cm,21.6 cm,7 cm,54,
+weight_image_19106721750012_1753353932072_jpg.rf.DPUOS5tn9n8Z3c74kp38.jpg,SUCCESS,19106721750012,,333 mm,337 mm,89 mm,41,
+weight_image_19106721755590_1753422007850_jpg.rf.EyKgxCuwlPqBZ5Gylbwq.jpg,SUCCESS,19106721755590,0.5 kg,30.1 cm,22.4 cm,7.1 cm,50,
+weight_image_19106721755800_1753332336116_jpg.rf.Cemy0w83rQdCHgGUAwF1.jpg,SUCCESS,19106721755800,1.05 kg,33.6 cm,50.1 cm,7.8 cm,65,
+weight_image_19106721758633_1753416296100_jpg.rf.6tdYJKBK4KKZKeQTVuo9.jpg,SUCCESS,19106721758633,0.33 kg,30.2 cm,20.5 cm,7.6 cm,53,
+weight_image_19108610787894_1747578005825_jpg.rf.FXqGXF2T6xTWKTnTEwwX.jpg,SUCCESS,19108610787894,,208 mm,148 mm,163 mm,78,
+weight_image_31049517513343_1751190369420_jpg.rf.3OzKsF4oV00hfo5Ozj2Q.jpg,SUCCESS,31049517513343,20172 g,211 mm,62 mm,154 mm,65,
+weight_image_31049517513800_1751190361507_jpg.rf.9rAsH9ErHPGk85qyOPA6.jpg,SUCCESS,31049517513800,720 g,187 mm,143 mm,121 mm,63,
+weight_image_31049517513800_1751190363283_jpg.rf.CoUTNIIIK8SrnwWkcLsb.jpg,SUCCESS,31049517513800,20720 g,187 mm,143 mm,121 mm,73,
+weight_image_31049517515115_1751189624500_jpg.rf.hIp4JTn11dGivLYqCuID.jpg,SUCCESS,31249517515115,1020 g,212 mm,151 mm,128 mm,60,
+weight_image_31049518964465_1752912700157_jpg.rf.iG4vP0xAyOi73fTkCmgo.jpg,PARTIAL_PARCEL,31049518964465,3 kg,,,,43,Parcel is cut off by the frame or only partly visible
+weight_image_31049519183521_1753021400756_jpg.rf.g1YkiDOajePHlpKyRUhM.jpg,NO_PARCEL,,,,,,83,No parcel-sized object detected in the frame
+10_jpeg.rf.XFK2Hy0xpa8FkMppr5ZH.jpeg,SUCCESS,19109110324413,14400 g,62.9 cm,48.4 cm,45.4 cm,90,
+90148582510_jpg.rf.ma5SPH3p9VqsTOAlODDj.jpg,SUCCESS,90148582510,1.18 kg,18.7 cm,28.9 cm,17.4 cm,88,
+No Shipment ccaptured_png.rf.7xveM0Q6aPacgoxworum.png,NO_PARCEL,,,,,,69,No parcel-sized object detected in the frame
+weight_image_31049519162716_1753021400611_jpg.rf.Oci3pj0uxdVN2jSvEG6U.jpg,NO_PARCEL,,,,,,85,No parcel-sized object detected in the frame
+weight_image_19106721748752_1753250533788_jpg.rf.F1UUPNZlWaPKTG9eVdtP.jpg,SUCCESS,19106721748752,5015 g,35.3 cm,20.8 cm,7.6 cm,54,
+ms16_jpeg.rf.pDY1BRXQceYETmuzX4N3.jpeg,SUCCESS,31049516713954,20200 g,211 mm,62 mm,153 mm,65,
+ms35_jpeg.rf.uhAPuIGkAWtjcbmZRELD.jpeg,NO_PARCEL,,,,,,73,No parcel-sized object detected in the frame
+weight_image_19106721755391_1753335952085_jpg.rf.M4LP17LbMgZOsHzwXlDo.jpg,SUCCESS,19106721755391,0.49 kg,33.7 cm,45.9 cm,4.5 cm,48,
+ms6_jpeg.rf.PhNP6jQzQNP1k2HF5GvE.jpeg,NO_PARCEL,,,,,,91,No parcel-sized object detected in the frame
+weight_image_19106721735894_1753090355660_jpg.rf.F4lxugmszJqO9sxQ3biz.jpg,SUCCESS,19106721735894,1560 g,40.4 cm,31.7 cm,14.4 cm,92,
+weight_image_19106721770345_1753874247486_jpg.rf.4ANGbBxDgCsn9dootsak.jpg,SUCCESS,19106721770345,350 g,361 mm,42 mm,302 mm,66,
+weight_image_19106721744110_1753161127286_jpg.rf.qB7gQ86H7ZlcT5koPZaL.jpg,SUCCESS,19106721744110,0.9 kg,37.7 cm,35.5 cm,7.2 cm,92,
+weight_image_31049517514010_1751189622445_jpg.rf.v4AVg1myVmRwwJh8v3J2.jpg,NO_PARCEL,,,,,,70,No parcel-sized object detected in the frame

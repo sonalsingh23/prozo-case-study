@@ -1,0 +1,381 @@
+{
+  "employees": [
+    {
+      "name": "ANIL KUMAR",
+      "uan": "999912340001",
+      "ipNumber": "9912340001",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340001",
+        "wagesheetName": "ANIL KUMAR",
+        "ecrName": "ANIL KUMAR",
+        "deducted": 1622,
+        "deposited": 1622,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340001",
+        "wagesheetName": "ANIL KUMAR",
+        "ecrName": "ANIL KUMAR",
+        "deducted": 102,
+        "deposited": 102,
+        "difference": 0
+      }
+    },
+    {
+      "name": "SUNITA DEVI",
+      "uan": "999912340002",
+      "ipNumber": "9912340002",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340002",
+        "wagesheetName": "SUNITA DEVI",
+        "ecrName": "SUNITA DEVI",
+        "deducted": 1498,
+        "deposited": 1498,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340002",
+        "wagesheetName": "SUNITA DEVI",
+        "ecrName": "SUNITA DEVI",
+        "deducted": 94,
+        "deposited": 94,
+        "difference": 0
+      }
+    },
+    {
+      "name": "RAKESH VERMA",
+      "uan": "999912340003",
+      "ipNumber": "9912340003",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340003",
+        "wagesheetName": "RAKESH VERMA",
+        "ecrName": "RAKESH VERMA",
+        "deducted": 1747,
+        "deposited": 1747,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340003",
+        "wagesheetName": "RAKESH VERMA",
+        "ecrName": "RAKESH VERMA",
+        "deducted": 110,
+        "deposited": 110,
+        "difference": 0
+      }
+    },
+    {
+      "name": "PRIYA SINGH",
+      "uan": "999912340004",
+      "ipNumber": "9912340004",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340004",
+        "wagesheetName": "PRIYA SINGH",
+        "ecrName": "PRIYA SINGH",
+        "deducted": 1420,
+        "deposited": 1420,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340004",
+        "wagesheetName": "PRIYA SINGH",
+        "ecrName": "PRIYA SINGH",
+        "deducted": 89,
+        "deposited": 89,
+        "difference": 0
+      }
+    },
+    {
+      "name": "MANOJ YADAV",
+      "uan": "999912340005",
+      "ipNumber": "9912340005",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340005",
+        "wagesheetName": "MANOJ YADAV",
+        "ecrName": "MANOJ YADAV",
+        "deducted": 1560,
+        "deposited": 1560,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340005",
+        "wagesheetName": "MANOJ YADAV",
+        "ecrName": "MANOJ YADAV",
+        "deducted": 98,
+        "deposited": 98,
+        "difference": 0
+      }
+    },
+    {
+      "name": "KAVITA KUMARI",
+      "uan": "999912340006",
+      "ipNumber": "9912340006",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340006",
+        "wagesheetName": "KAVITA KUMARI",
+        "ecrName": "KAVITA KUMARI",
+        "deducted": 1170,
+        "deposited": 1170,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340006",
+        "wagesheetName": "KAVITA KUMARI",
+        "ecrName": "KAVITA KUMARI",
+        "deducted": 74,
+        "deposited": 74,
+        "difference": 0
+      }
+    },
+    {
+      "name": "DINESH PRASAD",
+      "uan": "999912340007",
+      "ipNumber": "9912340007",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "NAME_MISMATCH",
+        "reason": "UAN 999912340007 was found, but the PF ECR name is \"DEVENDRA PRASAD\". \"DINESH PRASAD\" and \"DEVENDRA PRASAD\" look like different people.",
+        "identifier": "999912340007",
+        "wagesheetName": "DINESH PRASAD",
+        "ecrName": "DEVENDRA PRASAD",
+        "deducted": 1529,
+        "deposited": 1529,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340007",
+        "wagesheetName": "DINESH PRASAD",
+        "ecrName": "DINESH PRASAD",
+        "deducted": 96,
+        "deposited": 96,
+        "difference": 0
+      }
+    },
+    {
+      "name": "REKHA SHARMA",
+      "uan": "999912340008",
+      "ipNumber": "9912340008",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340008",
+        "wagesheetName": "REKHA SHARMA",
+        "ecrName": "REKHA SHARMA",
+        "deducted": 1591,
+        "deposited": 1591,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "NAME_MISMATCH",
+        "reason": "IP Number 9912340008 was found, but the ESIC ECR name is \"RENU SHARMA\". \"REKHA SHARMA\" and \"RENU SHARMA\" look like different people.",
+        "identifier": "9912340008",
+        "wagesheetName": "REKHA SHARMA",
+        "ecrName": "RENU SHARMA",
+        "deducted": 100,
+        "deposited": 100,
+        "difference": 0
+      }
+    },
+    {
+      "name": "SANJAY PASWAN",
+      "uan": "999912340009",
+      "ipNumber": "9912340009",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MISSING",
+        "reason": "UAN 999912340009 does not appear in the PF ECR. Deducted PF ₹1,310 is not shown as deposited.",
+        "identifier": "999912340009",
+        "wagesheetName": "SANJAY PASWAN",
+        "ecrName": "",
+        "deducted": 1310,
+        "deposited": null,
+        "difference": null
+      },
+      "esic": {
+        "verdict": "MISSING",
+        "reason": "IP Number 9912340009 does not appear in the ESIC ECR. Deducted ESIC ₹82 is not shown as deposited.",
+        "identifier": "9912340009",
+        "wagesheetName": "SANJAY PASWAN",
+        "ecrName": "",
+        "deducted": 82,
+        "deposited": null,
+        "difference": null
+      }
+    },
+    {
+      "name": "POOJA GUPTA",
+      "uan": "999912340010",
+      "ipNumber": "9912340010",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340010",
+        "wagesheetName": "POOJA GUPTA",
+        "ecrName": "POOJA GUPTA",
+        "deducted": 1466,
+        "deposited": 1466,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "MISSING",
+        "reason": "IP Number 9912340010 does not appear in the ESIC ECR. Deducted ESIC ₹92 is not shown as deposited.",
+        "identifier": "9912340010",
+        "wagesheetName": "POOJA GUPTA",
+        "ecrName": "",
+        "deducted": 92,
+        "deposited": null,
+        "difference": null
+      }
+    },
+    {
+      "name": "VIKRAM THAKUR",
+      "uan": "999912340011",
+      "ipNumber": "9912340011",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "AMOUNT_MISMATCH",
+        "reason": "UAN and name match, but PF deducted ₹1,654 and EE share deposited ₹1,354. Difference ₹-300.",
+        "identifier": "999912340011",
+        "wagesheetName": "VIKRAM THAKUR",
+        "ecrName": "VIKRAM THAKUR",
+        "deducted": 1654,
+        "deposited": 1354,
+        "difference": -300
+      },
+      "esic": {
+        "verdict": "MATCHED",
+        "reason": "IP Number, name, and ESIC amount match. Names match after ignoring case and punctuation.",
+        "identifier": "9912340011",
+        "wagesheetName": "VIKRAM THAKUR",
+        "ecrName": "VIKRAM THAKUR",
+        "deducted": 104,
+        "deposited": 104,
+        "difference": 0
+      }
+    },
+    {
+      "name": "NEHA MISHRA",
+      "uan": "999912340012",
+      "ipNumber": "9912340012",
+      "agency": "Sample Staffing Pvt. Ltd.",
+      "state": "Bihar",
+      "pf": {
+        "verdict": "MATCHED",
+        "reason": "UAN, name, and PF amount match. Names match after ignoring case and punctuation.",
+        "identifier": "999912340012",
+        "wagesheetName": "NEHA MISHRA",
+        "ecrName": "NEHA MISHRA",
+        "deducted": 1373,
+        "deposited": 1373,
+        "difference": 0
+      },
+      "esic": {
+        "verdict": "AMOUNT_MISMATCH",
+        "reason": "IP Number and name match, but ESIC deducted ₹86 and IP contribution deposited ₹66. Difference ₹-20.",
+        "identifier": "9912340012",
+        "wagesheetName": "NEHA MISHRA",
+        "ecrName": "NEHA MISHRA",
+        "deducted": 86,
+        "deposited": 66,
+        "difference": -20
+      }
+    }
+  ],
+  "extraPf": [],
+  "extraEsic": [],
+  "pfSummary": {
+    "matched": 9,
+    "nameMismatch": 1,
+    "amountMismatch": 1,
+    "missing": 1
+  },
+  "esicSummary": {
+    "matched": 8,
+    "nameMismatch": 1,
+    "amountMismatch": 1,
+    "missing": 2
+  },
+  "warnings": [],
+  "pfReconciliation": [
+    {
+      "label": "PF member count",
+      "expected": 11,
+      "actual": 11,
+      "ok": true
+    },
+    {
+      "label": "PF EE share total",
+      "expected": 16330,
+      "actual": 16330,
+      "ok": true
+    }
+  ],
+  "esicReconciliation": [
+    {
+      "label": "ESIC IP contribution total",
+      "expected": 933,
+      "actual": 933,
+      "ok": true
+    },
+    {
+      "label": "ESIC member count",
+      "expected": null,
+      "actual": 10,
+      "ok": true
+    }
+  ],
+  "pfMeta": {
+    "establishment": "SAMPLE STAFFING PRIVATE LIMITED",
+    "wageMonth": "AUG-2025",
+    "memberCount": 11
+  },
+  "esicMeta": {
+    "employerCode": "99000000000000999",
+    "wageMonth": "Aug2025",
+    "memberCount": 10
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "job": {
+    "id": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+    "name": "sample-batch",
+    "status": "COMPLETED",
+    "totalImages": 9,
+    "processedImages": 9,
+    "createdAt": "2026-12-31T07:02:58.039Z",
+    "updatedAt": "2026-12-31T07:03:03.979Z",
+    "images": [
+      {
+        "id": "b599046c-cc84-48db-bb92-a023922eda3b",
+        "fileName": "1_jpeg.rf.TmrbSjoSNip5rNFlk3SV.jpeg",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578029-xpcdwkf4.jpeg",
+        "mimeType": "image/jpeg",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "22890b4c-6605-4c55-b6b6-d87158dde4d6",
+          "awbNumber": "19106721621035",
+          "weight": "14060 g",
+          "length": "75.3 cm",
+          "breadth": "49.2 cm",
+          "height": "44.4 cm",
+          "confidence": 89,
+          "createdAt": "2026-12-31T07:02:59.059Z",
+          "imageId": "b599046c-cc84-48db-bb92-a023922eda3b"
+        }
+      },
+      {
+        "id": "c18ac99e-4af2-4d4d-ba18-1b55450229f9",
+        "fileName": "fake.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578037-zx9h76gt.png",
+        "mimeType": "image/png",
+        "status": "ERROR",
+        "errorMessage": "File is corrupt or not a readable JPG/PNG image",
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "5a9ecb70-8145-4a79-bc20-3aeb7ab1ac6e",
+          "awbNumber": null,
+          "weight": null,
+          "length": null,
+          "breadth": null,
+          "height": null,
+          "confidence": null,
+          "createdAt": "2026-12-31T07:03:03.977Z",
+          "imageId": "c18ac99e-4af2-4d4d-ba18-1b55450229f9"
+        }
+      },
+      {
+        "id": "18cf582d-ccac-42a6-9b7c-246b67429b9a",
+        "fileName": "No Shipment packet captured_png.rf.1VvRtdnwIQAHs1Q83pHV.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578031-xyutaz00.png",
+        "mimeType": "image/png",
+        "status": "NO_PARCEL",
+        "errorMessage": "No parcel-sized object detected in the frame",
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "8d8b6523-fbfc-45d0-a18f-36ba86d810d3",
+          "awbNumber": null,
+          "weight": null,
+          "length": null,
+          "breadth": null,
+          "height": null,
+          "confidence": 90,
+          "createdAt": "2026-12-31T07:03:00.005Z",
+          "imageId": "18cf582d-ccac-42a6-9b7c-246b67429b9a"
+        }
+      },
+      {
+        "id": "3d085605-07ae-4bca-ab51-5dd4967c4f76",
+        "fileName": "Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578032-u7vnxvyd.png",
+        "mimeType": "image/png",
+        "status": "PARTIAL_PARCEL",
+        "errorMessage": "Parcel is cut off by the frame or only partly visible",
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "f6a1db45-57a7-4a19-ac25-f39c686de5fe",
+          "awbNumber": "19108610817924",
+          "weight": "1190 g",
+          "length": "213 mm",
+          "breadth": "148 mm",
+          "height": "178 mm",
+          "confidence": 76,
+          "createdAt": "2026-12-31T07:03:00.377Z",
+          "imageId": "3d085605-07ae-4bca-ab51-5dd4967c4f76"
+        }
+      },
+      {
+        "id": "64344c22-b1b8-4f27-ad8f-04456b3f8768",
+        "fileName": "Image with worker hand on it_png.rf.BIEVZtagxVrux0bDKfYR.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578032-9cl5h87i.png",
+        "mimeType": "image/png",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "2dab1454-0454-44e9-80fe-588e924deb05",
+          "awbNumber": "152880180157016",
+          "weight": "0.42 kg",
+          "length": "15.5 cm",
+          "breadth": "11.1 cm",
+          "height": "7.7 cm",
+          "confidence": 60,
+          "createdAt": "2026-12-31T07:03:00.843Z",
+          "imageId": "64344c22-b1b8-4f27-ad8f-04456b3f8768"
+        }
+      },
+      {
+        "id": "7f7a78a7-c49b-49e8-803d-ce8e653ea9ce",
+        "fileName": "11_jpeg.rf.KIhhqDHt904Av0Ngm3N2.jpeg",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578033-hysfm4ye.jpeg",
+        "mimeType": "image/jpeg",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "0063fa63-ab45-42a9-bfeb-11380de67f38",
+          "awbNumber": "19109110324435",
+          "weight": "7140 g",
+          "length": "56.8 cm",
+          "breadth": "55.5 cm",
+          "height": "18 cm",
+          "confidence": 92,
+          "createdAt": "2026-12-31T07:03:01.321Z",
+          "imageId": "7f7a78a7-c49b-49e8-803d-ce8e653ea9ce"
+        }
+      },
+      {
+        "id": "2a933011-b03e-4c38-b14c-679f345eb92a",
+        "fileName": "90146983102_jpg.rf.QswrXnKMqlMdbJouH5Pq.jpg",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578033-lfo9b21c.jpg",
+        "mimeType": "image/jpeg",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "78f3da78-3cb7-408c-af64-383998de5d48",
+          "awbNumber": "90146983102",
+          "weight": "0.73 kg",
+          "length": "28.2 cm",
+          "breadth": "17.7 cm",
+          "height": "17.3 cm",
+          "confidence": 86,
+          "createdAt": "2026-12-31T07:03:02.738Z",
+          "imageId": "2a933011-b03e-4c38-b14c-679f345eb92a"
+        }
+      },
+      {
+        "id": "a9862502-d518-4658-bfba-8de8a4834d1d",
+        "fileName": "Dimensions has no LBH words_Dimensions in mm_png.rf.A6aDdlLgyOHHCkLnmfAP.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578034-73ft5e2g.png",
+        "mimeType": "image/png",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "851be477-eb33-4911-875d-71f4cbbe60a3",
+          "awbNumber": "19108610787894",
+          "weight": null,
+          "length": "208 mm",
+          "breadth": "148 mm",
+          "height": "163 mm",
+          "confidence": 74,
+          "createdAt": "2026-12-31T07:03:03.218Z",
+          "imageId": "a9862502-d518-4658-bfba-8de8a4834d1d"
+        }
+      },
+      {
+        "id": "3f967680-a5ce-4e69-85f6-e122e840ee3a",
+        "fileName": "Test in red color_png.rf.mhBudpH2mZ2NBKAb8Siv.png",
+        "filePath": "/Users/ultrashieldsoftware/prozo-shipment-intelligence/backend/uploads/job-1798700578037/1798700578035-74t4i5km.png",
+        "mimeType": "image/png",
+        "status": "SUCCESS",
+        "errorMessage": null,
+        "createdAt": "2026-12-31T07:02:58.039Z",
+        "jobId": "3e2d34dc-df7b-4cfd-8b40-833fc7c48a84",
+        "result": {
+          "id": "97b31676-699e-4dce-87a1-aa0697cc36b1",
+          "awbNumber": "77846471776",
+          "weight": "0.45 kg",
+          "length": "23.2 cm",
+          "breadth": "11.9 cm",
+          "height": "12 cm",
+          "confidence": 60,
+          "createdAt": "2026-12-31T07:03:03.972Z",
+          "imageId": "3f967680-a5ce-4e69-85f6-e122e840ee3a"
+        }
+      }
+    ]
+  }
+}

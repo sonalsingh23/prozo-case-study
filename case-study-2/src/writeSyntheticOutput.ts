@@ -1,0 +1,20 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { config } from "./config.js";
+import { parseEsicEcr } from "./services/parseEsicEcr.js";
+import { parsePfEcr } from "./services/parsePfEcr.js";
+import { parseWagesheet } from "./services/parseWagesheet.js";
+import { toCsv, writeReport } from "./services/report.js";
+import { verifyCompliance } from "./services/verify.js";
+
+const dir = path.join(config.sampleDir, "synthetic");
+const wagesheet = await parseWagesheet(path.join(dir, "wagesheet.csv"));
+const pf = await parsePfEcr(path.join(dir, "pf-ecr.pdf"));
+const esic = await parseEsicEcr(path.join(dir, "esic-ecr.pdf"));
+const result = verifyCompliance(wagesheet.employees, pf, esic, wagesheet.warnings);
+const outDir = path.resolve(config.root, "../outputs/case-study-2");
+await fs.mkdir(outDir, { recursive: true });
+await writeReport(result, path.join(outDir, "synthetic-report.xlsx"));
+await fs.writeFile(path.join(outDir, "synthetic-report.csv"), toCsv(result));
+await fs.writeFile(path.join(outDir, "synthetic-report.json"), JSON.stringify(result, null, 2));
+console.log("Wrote synthetic outputs", result.pfSummary, result.esicSummary);

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prozo ECR Verifier</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <p class="eyebrow">Prozo compliance</p>
+          <h1>Wagesheet vs PF / ESIC ECR</h1>
+          <p class="lede">
+            Upload the vendor wagesheet and the two ECR PDFs. The checker confirms, employee by employee,
+            that the deducted PF and ESIC were deposited for the right person and amount.
+          </p>
+        </div>
+        <p id="health-pill" class="health">Checking server…</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="steps" aria-label="How this page works">
+        <article>
+          <span>1</span>
+          <div>
+            <strong>Upload three files</strong>
+            <p>Wagesheet Excel, PF ECR PDF, and ESIC ECR PDF.</p>
+          </div>
+        </article>
+        <article>
+          <span>2</span>
+          <div>
+            <strong>Verify in the background</strong>
+            <p>The page stays usable. You can leave and come back later.</p>
+          </div>
+        </article>
+        <article>
+          <span>3</span>
+          <div>
+            <strong>Review and download</strong>
+            <p>Each employee gets a PF verdict and an ESIC verdict, plus a spreadsheet.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div class="card">
+          <h2>Upload files</h2>
+          <form id="upload-form">
+            <label class="file-pick">
+              <span>Wagesheet (.xlsx or .csv)</span>
+              <input id="wagesheet" name="wagesheet" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" />
+            </label>
+            <label class="file-pick">
+              <span>PF ECR (.pdf)</span>
+              <input id="pf-ecr" name="pfEcr" type="file" accept=".pdf,application/pdf" />
+            </label>
+            <label class="file-pick">
+              <span>ESIC ECR (.pdf)</span>
+              <input id="esic-ecr" name="esicEcr" type="file" accept=".pdf,application/pdf" />
+            </label>
+            <div class="row">
+              <input id="run-name" type="text" placeholder="Optional run name" />
+              <button type="submit" id="upload-btn">Start verification</button>
+            </div>
+            <button type="button" id="sample-btn" class="secondary">Use provided sample files</button>
+            <p id="form-error" class="error" hidden></p>
+            <p id="form-ok" class="ok" hidden></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Previous runs</h2>
+            <button type="button" id="refresh-btn" class="secondary">Refresh</button>
+          </div>
+          <p class="muted">Open a run to see progress and results. Runs stay saved if you close this page.</p>
+          <div id="run-list" class="job-list"></div>
+        </div>
+      </section>
+
+      <section class="card" id="results-card" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="results-title">Results</h2>
+            <p id="progress-text" class="muted"></p>
+          </div>
+          <div class="row tight">
+            <a id="xlsx-link" class="button" href="#">Download spreadsheet</a>
+            <a id="csv-link" class="button secondary-link" href="#">CSV</a>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+        <div id="summary-row" class="summary-row"></div>
+        <div id="warning-box" class="warning-box" hidden></div>
+
+        <div class="toolbar">
+          <div id="status-filters" class="filters"></div>
+          <input id="result-search" type="search" placeholder="Search name, UAN, or IP Number" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>UAN</th>
+                <th>PF</th>
+                <th>PF reason</th>
+                <th>IP Number</th>
+                <th>ESIC</th>
+                <th>ESIC reason</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

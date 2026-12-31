@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prozo Parcel Scan</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <p class="eyebrow">Prozo warehouse scanning</p>
+          <h1>Parcel Images to Shipment Data</h1>
+          <p class="lede">
+            Upload a batch of parcel photos. The system reads AWB, weight, and dimensions,
+            and flags frames that cannot be read cleanly.
+          </p>
+        </div>
+        <p id="health-pill" class="health">Checking server…</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="steps" aria-label="How this page works">
+        <article>
+          <span>1</span>
+          <div>
+            <strong>Upload</strong>
+            <p>Drop JPG or PNG photos. Hundreds of files are accepted.</p>
+          </div>
+        </article>
+        <article>
+          <span>2</span>
+          <div>
+            <strong>Process in the background</strong>
+            <p>The page stays usable. You can leave and come back later.</p>
+          </div>
+        </article>
+        <article>
+          <span>3</span>
+          <div>
+            <strong>Review and download</strong>
+            <p>Each photo gets one row. Download the full batch as CSV.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="layout">
+        <div class="card">
+          <h2>Upload photos</h2>
+          <form id="upload-form">
+            <label class="dropzone" id="dropzone">
+              <input id="file-input" name="images" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple />
+              <strong>Drop JPG/PNG files here or click to choose</strong>
+              <span>Accepted: .jpg, .jpeg, .png. Max 20 MB per file.</span>
+            </label>
+            <ul id="file-list" class="file-list" hidden></ul>
+            <div class="row">
+              <input id="job-name" type="text" placeholder="Optional batch name" />
+              <button type="submit" id="upload-btn">Start extraction</button>
+            </div>
+            <p id="file-summary" class="muted">No files selected.</p>
+            <p id="form-error" class="error" hidden></p>
+            <p id="form-ok" class="ok" hidden></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Batches</h2>
+            <button type="button" id="refresh-btn" class="secondary">Refresh</button>
+          </div>
+          <p class="muted">Open a batch to see progress and results. Jobs stay saved if you close this page.</p>
+          <div id="job-list" class="job-list"></div>
+        </div>
+      </section>
+
+      <section class="card" id="results-card" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="results-title">Results</h2>
+            <p id="progress-text" class="muted"></p>
+          </div>
+          <a id="csv-link" class="button" href="#">Download CSV</a>
+        </div>
+
+        <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+
+        <div id="summary-row" class="summary-row"></div>
+
+        <div class="toolbar">
+          <div id="status-filters" class="filters"></div>
+          <input id="result-search" type="search" placeholder="Search file or AWB" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>File</th>
+                <th>Status</th>
+                <th>AWB</th>
+                <th>Weight</th>
+                <th>L</th>
+                <th>B</th>
+                <th>H</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

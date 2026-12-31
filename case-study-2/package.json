@@ -1,0 +1,28 @@
+{
+  "name": "prozo-ecr-verifier",
+  "version": "1.0.0",
+  "description": "Case Study 2: wagesheet vs PF/ESIC ECR compliance checker",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "verify-sample": "tsx src/cli.ts --sample",
+    "verify-synthetic": "tsx src/generateSynthetic.ts && tsx src/verifySynthetic.ts && tsx src/writeSyntheticOutput.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}

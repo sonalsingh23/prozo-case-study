@@ -1,0 +1,11 @@
+node_modules/
+backend/node_modules/
+backend/.env
+backend/uploads/
+backend/dist/
+case-study-2/node_modules/
+case-study-2/uploads/
+case-study-2/data/
+case-study-2/dist/
+.DS_Store
+*.log

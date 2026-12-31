@@ -1,0 +1,10 @@
+file_name,status,awb_number,weight,length,breadth,height,confidence,message
+1_jpeg.rf.TmrbSjoSNip5rNFlk3SV.jpeg,SUCCESS,19106721621035,14060 g,75.3 cm,49.2 cm,44.4 cm,89,
+fake.png,ERROR,,,,,,,File is corrupt or not a readable JPG/PNG image
+No Shipment packet captured_png.rf.1VvRtdnwIQAHs1Q83pHV.png,NO_PARCEL,,,,,,90,No parcel-sized object detected in the frame
+Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png,PARTIAL_PARCEL,19108610817924,1190 g,213 mm,148 mm,178 mm,76,Parcel is cut off by the frame or only partly visible
+Image with worker hand on it_png.rf.BIEVZtagxVrux0bDKfYR.png,SUCCESS,152880180157016,0.42 kg,15.5 cm,11.1 cm,7.7 cm,60,
+11_jpeg.rf.KIhhqDHt904Av0Ngm3N2.jpeg,SUCCESS,19109110324435,7140 g,56.8 cm,55.5 cm,18 cm,92,
+90146983102_jpg.rf.QswrXnKMqlMdbJouH5Pq.jpg,SUCCESS,90146983102,0.73 kg,28.2 cm,17.7 cm,17.3 cm,86,
+Dimensions has no LBH words_Dimensions in mm_png.rf.A6aDdlLgyOHHCkLnmfAP.png,SUCCESS,19108610787894,,208 mm,148 mm,163 mm,74,
+Test in red color_png.rf.mhBudpH2mZ2NBKAb8Siv.png,SUCCESS,77846471776,0.45 kg,23.2 cm,11.9 cm,12 cm,60,
