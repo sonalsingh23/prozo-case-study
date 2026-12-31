@@ -92,3 +92,4 @@ A representative run and its CSV are in `outputs/case-study-1/`.
 - Add barcode decoding as a second source for AWB numbers.
 - Show the original photo beside each extracted row so an operator can correct a flag quickly.
 - Move OCR onto a worker pool so large batches finish faster.
+
