@@ -115,3 +115,37 @@ test("HTTP: empty, wrong-type, and oversized uploads return client errors", asyn
     await fs.rm(temp,{recursive:true,force:true});
   }
 });
+
+import prisma from "./config/database.js";
+
+test("HTTP: CSV export rejects pending, processing, and failed jobs", async () => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "prozo-csv-guard-"));
+  const guardPort = port + 2;
+  const guardBase = `http://127.0.0.1:${guardPort}`;
+  const child = spawn(process.execPath, ["--import", "tsx", "src/index.ts"], {
+    cwd: process.cwd(),
+    env: { ...process.env, PORT: String(guardPort), UPLOAD_DIR: path.join(temp, "uploads") },
+    stdio: "ignore",
+  });
+  const created: string[] = [];
+  try {
+    for (let i = 0; i < 80; i += 1) {
+      try { if ((await fetch(`${guardBase}/api/health`)).ok) break; } catch { /* startup */ }
+      await delay(250);
+    }
+    for (const status of ["PENDING", "PROCESSING", "FAILED"] as const) {
+      const job = await prisma.job.create({ data: { status, totalImages: 2, processedImages: status === "PROCESSING" ? 1 : 0 } });
+      created.push(job.id);
+      const response = await fetch(`${guardBase}/api/jobs/${job.id}/csv`);
+      assert.equal(response.status, status === "FAILED" ? 422 : 409);
+      const body = await response.json() as { error: string; status: string };
+      assert.equal(body.status, status);
+      assert.match(body.error, /CSV export/i);
+    }
+  } finally {
+    if (created.length) await prisma.job.deleteMany({ where: { id: { in: created } } });
+    child.kill("SIGTERM");
+    await delay(300);
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+});
