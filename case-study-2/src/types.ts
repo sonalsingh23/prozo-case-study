@@ -1,4 +1,4 @@
-export type Verdict = "MATCHED" | "NAME_MISMATCH" | "AMOUNT_MISMATCH" | "MISSING";
+export type Verdict = "MATCHED" | "NAME_MISMATCH" | "AMOUNT_MISMATCH" | "MISSING" | "UNVERIFIABLE" | "AMBIGUOUS_IDENTIFIER";
 
 export type RunStatus = "QUEUED" | "PROCESSING" | "COMPLETED" | "FAILED";
 
@@ -68,6 +68,8 @@ export type SummaryCounts = {
   nameMismatch: number;
   amountMismatch: number;
   missing: number;
+  unverifiable: number;
+  ambiguousIdentifier: number;
 };
 
 export type VerificationResult = {
