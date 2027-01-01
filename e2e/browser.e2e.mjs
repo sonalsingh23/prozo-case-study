@@ -91,7 +91,7 @@ try {
     await assertReportDownload("#xlsx-link", ".xlsx", "/report.xlsx");
     await assertReportDownload("#csv-link", ".csv", "/report.csv");
     await page.reload();
-    await page.getByText("Sample Aug-25", { exact: true }).waitFor({ timeout: 15000 });
+    await page.locator("#results-title").filter({ hasText: "Sample Aug-25" }).waitFor({ state: "visible", timeout: 15000 });
     await page.getByText("DINESH PRASAD", { exact: true }).waitFor({ timeout: 15000 });
     if (errors.length) throw new Error("Case Study 2 page errors: " + errors.join("; "));
     await context.close();
