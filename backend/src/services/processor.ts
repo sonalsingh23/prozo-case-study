@@ -4,7 +4,7 @@ import prisma from "../config/database.js";
 import { emptyFields, hasAnyField, pickBestFields } from "./parser.js";
 import { ocrParcelImage } from "./ocr.js";
 import { analyzeScene } from "./vision.js";
-import type { ExtractionOutcome } from "../types.js";
+import type { ExtractionOutcome, SceneAnalysis, ShipmentFields } from "../types.js";
 
 export async function processImageFile(filePath: string): Promise<ExtractionOutcome> {
   try {
@@ -22,64 +22,7 @@ export async function processImageFile(filePath: string): Promise<ExtractionOutc
   const scene = await analyzeScene(filePath);
   const ocr = await ocrParcelImage(filePath);
   const fields = pickBestFields(ocr.texts);
-
-  if (scene.flag === "NO_PARCEL") {
-    return {
-      status: ImageStatus.NO_PARCEL,
-      fields: emptyFields(),
-      confidence: ocr.confidence,
-      message: scene.notes,
-      ocrText: ocr.text,
-    };
-  }
-
-  if (scene.flag === "MULTIPLE_PARCELS") {
-    return {
-      status: ImageStatus.MULTIPLE_PARCELS,
-      fields: emptyFields(),
-      confidence: ocr.confidence,
-      message: scene.notes,
-      ocrText: ocr.text,
-    };
-  }
-
-  if (scene.flag === "PARTIAL_PARCEL") {
-    return {
-      status: ImageStatus.PARTIAL_PARCEL,
-      fields,
-      confidence: ocr.confidence,
-      message: scene.notes,
-      ocrText: ocr.text,
-    };
-  }
-
-  if (fields.awbNumber) {
-    return {
-      status: ImageStatus.SUCCESS,
-      fields,
-      confidence: ocr.confidence,
-      message: null,
-      ocrText: ocr.text,
-    };
-  }
-
-  if (scene.parcelCount === 1 && !hasAnyField(fields) && ocr.confidence < 45) {
-    return {
-      status: ImageStatus.BLOCKED_LABEL,
-      fields,
-      confidence: ocr.confidence,
-      message: "Parcel is visible but the label could not be read cleanly",
-      ocrText: ocr.text,
-    };
-  }
-
-  return {
-    status: ImageStatus.UNREADABLE_LABEL,
-    fields,
-    confidence: ocr.confidence,
-    message: "Parcel detected, but tracking/AWB number could not be read",
-    ocrText: ocr.text,
-  };
+  return classifyExtraction(scene, fields, ocr.confidence, ocr.text);
 }
 
 export async function persistImageResult(imageId: string, outcome: ExtractionOutcome): Promise<void> {
@@ -113,4 +56,41 @@ export async function persistImageResult(imageId: string, outcome: ExtractionOut
       },
     });
   });
+}
+
+
+export function classifyExtraction(
+  scene: SceneAnalysis,
+  fields: ShipmentFields,
+  confidence: number,
+  ocrText: string,
+): ExtractionOutcome {
+  if (scene.flag === "NO_PARCEL") {
+    return { status: ImageStatus.NO_PARCEL, fields: emptyFields(), confidence, message: scene.notes, ocrText };
+  }
+  if (scene.flag === "MULTIPLE_PARCELS") {
+    return { status: ImageStatus.MULTIPLE_PARCELS, fields: emptyFields(), confidence, message: scene.notes, ocrText };
+  }
+  if (scene.flag === "PARTIAL_PARCEL") {
+    return { status: ImageStatus.PARTIAL_PARCEL, fields, confidence, message: scene.notes, ocrText };
+  }
+  if (fields.awbNumber) {
+    return { status: ImageStatus.SUCCESS, fields, confidence, message: null, ocrText };
+  }
+  if (scene.parcelCount === 1 && !hasAnyField(fields) && confidence < 45) {
+    return {
+      status: ImageStatus.BLOCKED_LABEL,
+      fields,
+      confidence,
+      message: "Parcel is visible but the label could not be read cleanly",
+      ocrText,
+    };
+  }
+  return {
+    status: ImageStatus.UNREADABLE_LABEL,
+    fields,
+    confidence,
+    message: "Parcel detected, but tracking/AWB number could not be read",
+    ocrText,
+  };
 }

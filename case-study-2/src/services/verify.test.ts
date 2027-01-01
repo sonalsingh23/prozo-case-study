@@ -47,3 +47,27 @@ test("returns MATCHED when identifier, name and amount are within configured tol
   assert.equal(result.employees[0]?.pf.verdict, "MATCHED");
   assert.equal(result.employees[0]?.esic.verdict, "MATCHED");
 });
+
+test("returns NAME_MISMATCH independently for PF and ESIC", () => {
+  const result = verifyCompliance([employee()], pf({ members: [{ ...pf().members[0]!, nameEcr: "Ramesh Sharma", nameUan: "Ramesh Sharma" }] }), esic({ members: [{ ...esic().members[0]!, name: "Ramesh Sharma" }] }), []);
+  assert.equal(result.employees[0]?.pf.verdict, "NAME_MISMATCH");
+  assert.equal(result.employees[0]?.esic.verdict, "NAME_MISMATCH");
+  assert.equal(result.pfSummary.nameMismatch, 1);
+  assert.equal(result.esicSummary.nameMismatch, 1);
+});
+
+test("returns AMOUNT_MISMATCH when identifiers and names match but amounts differ", () => {
+  const result = verifyCompliance([employee()], pf({ members: [{ ...pf().members[0]!, eeShare: 1000 }] }), esic({ members: [{ ...esic().members[0]!, ipContribution: 50 }] }), []);
+  assert.equal(result.employees[0]?.pf.verdict, "AMOUNT_MISMATCH");
+  assert.equal(result.employees[0]?.esic.verdict, "AMOUNT_MISMATCH");
+  assert.equal(result.pfSummary.amountMismatch, 1);
+  assert.equal(result.esicSummary.amountMismatch, 1);
+});
+
+test("returns MISSING when identifiers do not occur in either ECR", () => {
+  const result = verifyCompliance([employee()], pf({ members: [] }), esic({ members: [] }), []);
+  assert.equal(result.employees[0]?.pf.verdict, "MISSING");
+  assert.equal(result.employees[0]?.esic.verdict, "MISSING");
+  assert.equal(result.pfSummary.missing, 1);
+  assert.equal(result.esicSummary.missing, 1);
+});

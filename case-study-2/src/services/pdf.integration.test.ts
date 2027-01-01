@@ -57,3 +57,29 @@ test("PDF parser: duplicate IP numbers are warned and not silently counted twice
   assert.equal(result.members.filter((member) => member.ipNumber === "1234567890").length, 1);
   assert.ok(result.warnings.some((warning) => warning.message.includes("Duplicate IP Number")));
 });
+
+test("PDF parser regression: PF and ESIC parsers process 300-page ECR documents", () => {
+  const pfPages = Array.from({ length: 300 }, (_, index) => {
+    const serial = String(index + 1).padStart(2, "0");
+    const uan = String(100000000000 + index);
+    const line = `UAN ${uan} Employee ${serial} 10000 8500 8500 10000 1020 0 0 0 0`;
+    return { pageNumber: index + 1, text: line, lines: [{ y: 680, text: line, items: [] }] };
+  });
+  const esicPages = Array.from({ length: 300 }, (_, index) => {
+    const serial = String(index + 1).padStart(2, "0");
+    const ip = String(1000000000 + index);
+    const line = `${ip} Employee ${serial} 26 10000 75`;
+    return { pageNumber: index + 1, text: line, lines: [{ y: 680, text: line, items: [] }] };
+  });
+  const pfDoc = { pageCount: 300, pages: pfPages, text: pfPages.map((page) => page.text).join("\n") };
+  const esicDoc = { pageCount: 300, pages: esicPages, text: esicPages.map((page) => page.text).join("\n") };
+
+  const pf = parsePfDocument(pfDoc);
+  const esic = parseEsicDocument(esicDoc);
+  assert.equal(pf.members.length, 300);
+  assert.equal(esic.members.length, 300);
+  assert.equal(pf.members[0]?.page, 1);
+  assert.equal(pf.members[299]?.page, 300);
+  assert.equal(esic.members[0]?.page, 1);
+  assert.equal(esic.members[299]?.page, 300);
+});

@@ -58,3 +58,8 @@ test("vision integration: corrupt image is rejected by image decoder", async () 
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+test("vision integration: half-parcel fixture is classified exactly as PARTIAL_PARCEL", async () => {
+  const result = await analyzeScene(await fixture("Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png"));
+  assert.equal(result.flag, "PARTIAL_PARCEL", JSON.stringify(result));
+});

@@ -100,7 +100,7 @@ export function parseEsicDocument(pdf: PdfDocumentText): EsicParseResult {
     if (unique.has(member.ipNumber)) {
       warnings.push({
         source: "esic",
-        message: `Duplicate IP Number ${member.ipNumber} found in the ESIC ECR. The first row was kept.`,
+        message: `Duplicate IP Number ${member.ipNumber} found in the ESIC ECR. The identifier is ambiguous; automatic matching must not use either row.`,
       });
       continue;
     }
