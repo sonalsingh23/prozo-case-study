@@ -110,7 +110,7 @@ test("HTTP upload validation rejects missing files, wrong types, and corrupt PDF
       method: "POST",
       body: (() => {
         const form = new FormData();
-        form.append("wagesheet", new Blob([validSheet], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "wagesheet.xlsx");
+        form.append("wagesheet", new Blob([Uint8Array.from(validSheet)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), "wagesheet.xlsx");
         form.append("pfEcr", new Blob(["not a PDF"], { type: "application/pdf" }), "pf.pdf");
         form.append("esicEcr", new Blob(["%PDF-1.4"], { type: "application/pdf" }), "esic.pdf");
         return form;
