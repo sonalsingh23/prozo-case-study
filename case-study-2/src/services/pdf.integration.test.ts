@@ -59,23 +59,20 @@ test("PDF parser: duplicate IP numbers are warned and not silently counted twice
 });
 
 test("PDF parser regression: PF and ESIC parsers process 300-page ECR documents", () => {
-  const pages = Array.from({ length: 300 }, (_, index) => {
+  const pfPages = Array.from({ length: 300 }, (_, index) => {
     const serial = String(index + 1).padStart(2, "0");
     const uan = String(100000000000 + index);
-    const ip = String(1000000000 + index);
-    const pfLine = `${uan} Employee ${serial} 10000 8500 8500 10000 1020 0 0 0 0`;
-    const esicLine = `${ip} Employee ${serial} 26 10000 75`;
-    return {
-      pageNumber: index + 1,
-      text: `Page ${index + 1}\n${pfLine}\n${esicLine}`,
-      lines: [
-        { y: 700, text: pfLine, items: [] },
-        { y: 680, text: esicLine, items: [] },
-      ],
-    };
+    const line = `UAN ${uan} Employee ${serial} 10000 8500 8500 10000 1020 0 0 0 0`;
+    return { pageNumber: index + 1, text: line, lines: [{ y: 680, text: line, items: [] }] };
   });
-  const pfDoc = { pageCount: 300, pages, text: pages.map((page) => page.text).join("\n") };
-  const esicDoc = { pageCount: 300, pages, text: pages.map((page) => page.text).join("\n") };
+  const esicPages = Array.from({ length: 300 }, (_, index) => {
+    const serial = String(index + 1).padStart(2, "0");
+    const ip = String(1000000000 + index);
+    const line = `${ip} Employee ${serial} 26 10000 75`;
+    return { pageNumber: index + 1, text: line, lines: [{ y: 680, text: line, items: [] }] };
+  });
+  const pfDoc = { pageCount: 300, pages: pfPages, text: pfPages.map((page) => page.text).join("\n") };
+  const esicDoc = { pageCount: 300, pages: esicPages, text: esicPages.map((page) => page.text).join("\n") };
 
   const pf = parsePfDocument(pfDoc);
   const esic = parseEsicDocument(esicDoc);
