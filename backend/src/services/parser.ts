@@ -34,9 +34,9 @@ export function pickBestFields(texts: string[]): ShipmentFields {
     }
   }
 
-  for (const fields of parsed) {
-    best = mergeFields(best, fields);
-  }
+  // Keep a single OCR pass as the source of truth. Combining fields from
+  // different crops can assemble a shipment record that never appeared in
+  // any one recognition result.
   return sanitizeFields(best);
 }
 
