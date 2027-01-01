@@ -55,3 +55,63 @@ test("HTTP end-to-end: UI loads, sample run completes, CSV and XLSX exports down
     await delay(300);
   }
 });
+
+test("HTTP upload validation rejects missing files, wrong types, and corrupt PDF/XLSX payloads", async () => {
+  const temp = await fs.mkdtemp(path.join(process.cwd(), ".tmp-ecr-http-"));
+  const invalidPort = port + 3;
+  const invalidBase = `http://127.0.0.1:${invalidPort}`;
+  const child = spawn(process.execPath, ["--import", "tsx", "src/index.ts"], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      PORT: String(invalidPort),
+      PROZO_UPLOAD_DIR: path.join(temp, "uploads"),
+      PROZO_DATA_DIR: path.join(temp, "runs"),
+    },
+    stdio: "ignore",
+  });
+  try {
+    for (let attempt = 0; attempt < 80; attempt += 1) {
+      if (child.exitCode !== null) throw new Error(`Server exited with code ${child.exitCode}`);
+      try { if ((await fetch(`${invalidBase}/api/health`)).ok) break; } catch { /* starting */ }
+      await delay(250);
+    }
+
+    const missing = await fetch(`${invalidBase}/api/runs`, { method: "POST", body: new FormData() });
+    assert.equal(missing.status, 400);
+    assert.match((await missing.json() as { error: string }).error, /all three files/i);
+
+    const makeForm = (sheetName: string, sheetType: string, sheetBytes: string, pfName = "pf.pdf", pfBytes = "%PDF-1.4"): FormData => {
+      const form = new FormData();
+      form.append("wagesheet", new Blob([sheetBytes], { type: sheetType }), sheetName);
+      form.append("pfEcr", new Blob([pfBytes], { type: "application/pdf" }), pfName);
+      form.append("esicEcr", new Blob(["%PDF-1.4"], { type: "application/pdf" }), "esic.pdf");
+      return form;
+    };
+
+    const wrongType = await fetch(`${invalidBase}/api/runs`, {
+      method: "POST",
+      body: makeForm("wagesheet.txt", "text/plain", "not a spreadsheet"),
+    });
+    assert.equal(wrongType.status, 400);
+    assert.match((await wrongType.json() as { error: string }).error, /wagesheet must be an .xlsx or .csv/i);
+
+    const corruptPdf = await fetch(`${invalidBase}/api/runs`, {
+      method: "POST",
+      body: makeForm("wagesheet.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "not an xlsx", "pf.pdf", "not a PDF"),
+    });
+    assert.equal(corruptPdf.status, 400);
+    assert.match((await corruptPdf.json() as { error: string }).error, /not a readable PDF/i);
+
+    const corruptExcel = await fetch(`${invalidBase}/api/runs`, {
+      method: "POST",
+      body: makeForm("wagesheet.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "not an xlsx"),
+    });
+    assert.equal(corruptExcel.status, 400);
+    assert.match((await corruptExcel.json() as { error: string }).error, /not a readable Excel/i);
+  } finally {
+    child.kill("SIGTERM");
+    await delay(300);
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+});
