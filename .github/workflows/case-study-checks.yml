@@ -88,6 +88,24 @@ jobs:
       - run: npm run verify-sample
       - run: npm run verify-synthetic
 
+  case-study-2-large-scale:
+    name: Case Study 2 - Large unseen-data scale regression (1,000 employees)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: case-study-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: case-study-2/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run verify-scale
+
   browser-e2e:
     name: Browser E2E - Case Studies 1 and 2
     runs-on: ubuntu-latest
