@@ -72,6 +72,18 @@ export async function ocrParcelImage(filePath: string): Promise<{ text: string; 
   if (overlayMask.length > 0) passes.push(overlayMask);
   const greenMask = await colorMaskCrop(filePath, width, height, "green");
   if (greenMask.length > 0) passes.push(greenMask);
+
+  // Preserve the legacy courier-label region as a separate OCR hypothesis.
+  // Some red/green overlays are more legible when isolated from the parcel
+  // background; keeping this pass lets field voting select the clearer read.
+  const labelWidth = Math.max(1, Math.round(width * 0.72));
+  const labelHeight = Math.max(1, Math.round(height * 0.42));
+  passes.push(await grayscaleLabelCrop(filePath, labelWidth, labelHeight));
+  const labelOverlayMask = await colorMaskCrop(filePath, labelWidth, labelHeight, "overlay", 1200);
+  if (labelOverlayMask.length > 0) passes.push(labelOverlayMask);
+  const labelGreenMask = await colorMaskCrop(filePath, labelWidth, labelHeight, "green", 1200);
+  if (labelGreenMask.length > 0) passes.push(labelGreenMask);
+
   if (height > 200) {
     passes.push(await grayscaleCrop(filePath, 0, Math.round(height * 0.62), width, Math.max(1, height - Math.round(height * 0.62))));
   }
@@ -86,12 +98,17 @@ export async function ocrParcelImage(filePath: string): Promise<{ text: string; 
   return { text: texts.join("\n"), texts, confidence: bestConfidence };
 }
 
+async function grayscaleLabelCrop(filePath: string, width: number, height: number): Promise<Buffer> {
+  return sharp(filePath).extract({ left: 0, top: 0, width, height })
+    .resize({ width: 1200, withoutEnlargement: false }).grayscale().normalize().sharpen().png().toBuffer();
+}
+
 async function grayscaleCrop(filePath: string, left: number, top: number, width: number, height: number): Promise<Buffer> {
   return sharp(filePath).extract({ left, top, width: Math.max(1, width), height: Math.max(1, height) })
     .resize({ width: 1600, withoutEnlargement: true }).grayscale().normalize().sharpen().png().toBuffer();
 }
 
-async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: number, mode: "overlay" | "green"): Promise<Buffer> {
+async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: number, mode: "overlay" | "green", outputWidth = 1600): Promise<Buffer> {
   const { data, info } = await sharp(filePath)
     .extract({ left: 0, top: 0, width: Math.max(1, cropWidth), height: Math.max(1, cropHeight) })
     .removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -112,5 +129,5 @@ async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: nu
     return Buffer.alloc(0);
   }
   return sharp(mask, { raw: { width: info.width, height: info.height, channels: 1 } })
-    .resize({ width: 1600, withoutEnlargement: true }).png().toBuffer();
+    .resize({ width: outputWidth, withoutEnlargement: outputWidth !== 1200 }).png().toBuffer();
 }
