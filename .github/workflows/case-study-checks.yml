@@ -5,13 +5,14 @@ on:
     branches:
       - main
       - "fix/**"
+      - "audit/**"
   pull_request:
     branches:
       - main
 
 jobs:
   case-study-1:
-    name: Case Study 1 - TypeScript
+    name: Case Study 1 - Fast unit and service tests
     runs-on: ubuntu-latest
     defaults:
       run:
