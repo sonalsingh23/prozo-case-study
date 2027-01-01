@@ -27,3 +27,30 @@ test("processor preserves exact PARTIAL_PARCEL status and extracted fields", () 
   assert.equal(result.status, ImageStatus.PARTIAL_PARCEL);
   assert.equal(result.fields.weight, "0.5 kg");
 });
+
+test("processor preserves exact SUCCESS status and all extracted shipment fields", () => {
+  const fields = { awbNumber: "123456789012", weight: "2 kg", length: "30 cm", breadth: "20 cm", height: "10 cm" };
+  const result = classifyExtraction(visibleParcel, fields, 96, "AWB: 123456789012");
+  assert.equal(result.status, ImageStatus.SUCCESS);
+  assert.deepEqual(result.fields, fields);
+  assert.equal(result.confidence, 96);
+  assert.equal(result.message, null);
+});
+
+test("processor preserves exact NO_PARCEL status and scene message", () => {
+  const result = classifyExtraction(
+    { flag: "NO_PARCEL", parcelCount: 0, parcelCoverage: 0, notes: "No parcel-sized object detected" },
+    emptyFields(), 0, "",
+  );
+  assert.equal(result.status, ImageStatus.NO_PARCEL);
+  assert.equal(result.message, "No parcel-sized object detected");
+});
+
+test("processor preserves exact MULTIPLE_PARCELS status and scene message", () => {
+  const result = classifyExtraction(
+    { flag: "MULTIPLE_PARCELS", parcelCount: 2, parcelCoverage: 0.4, notes: "2 parcel-like objects detected" },
+    emptyFields(), 80, "",
+  );
+  assert.equal(result.status, ImageStatus.MULTIPLE_PARCELS);
+  assert.equal(result.message, "2 parcel-like objects detected");
+});
