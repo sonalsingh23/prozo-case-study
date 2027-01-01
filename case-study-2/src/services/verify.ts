@@ -183,8 +183,8 @@ export function verifyCompliance(
 ): VerificationResult {
   const pfByUan = new Map(pf.members.map((member) => [member.uan, member]));
   const esicByIp = new Map(esic.members.map((member) => [member.ipNumber, member]));
-  const duplicatePf = new Set((pf.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate UAN (\\d{12})/g)].map((m) => m[1] ?? "")));
-  const duplicateEsic = new Set((esic.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate IP Number (\\d{10,17})/g)].map((m) => m[1] ?? "")));
+  const duplicatePf = new Set((pf.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate UAN (\d{12})/g)].map((m) => m[1] ?? "")));
+  const duplicateEsic = new Set((esic.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate IP Number (\d{10,17})/g)].map((m) => m[1] ?? "")));
   const uanCounts = new Map<string, number>();
   const ipCounts = new Map<string, number>();
   for (const employee of employees) { if (employee.uan) uanCounts.set(employee.uan, (uanCounts.get(employee.uan) ?? 0) + 1); if (employee.ipNumber) ipCounts.set(employee.ipNumber, (ipCounts.get(employee.ipNumber) ?? 0) + 1); }
