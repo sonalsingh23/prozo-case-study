@@ -34,7 +34,7 @@ test("HTTP end-to-end: UI loads, sample run completes, CSV and XLSX exports down
     for (let attempt = 0; attempt < 240; attempt += 1) {
       const response = await fetch(`${base}/api/runs/${runId}`);
       assert.equal(response.status, 200);
-      ({ run } = await response.json());
+      ({ run } = await response.json() as { run: any });
       if (run.status === "COMPLETED" || run.status === "FAILED") break;
       await delay(250);
     }
