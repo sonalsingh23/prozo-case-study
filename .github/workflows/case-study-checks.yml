@@ -69,7 +69,7 @@ jobs:
         env:
           DATASET_SHARD_INDEX: ${{ matrix.shard }}
           DATASET_SHARD_COUNT: 4
-          DATASET_WORKERS: 2
+          DATASET_WORKERS: 4
 
   case-study-2:
     name: Case Study 2 - Verification and parser regressions
