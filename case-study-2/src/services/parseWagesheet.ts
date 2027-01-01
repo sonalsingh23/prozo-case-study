@@ -134,9 +134,15 @@ export async function parseWagesheet(filePath: string): Promise<{ employees: Wag
     throw new Error("The wagesheet header was not found. Expected columns such as Name, UAN, IP Number, ESIC @ 0.75%, PF @ 12%.");
   }
 
+  const missingRequired = [
+    mapping.pfAmount === undefined ? "PF amount" : null,
+    mapping.esicAmount === undefined ? "ESIC amount" : null,
+  ].filter((value): value is string => value !== null);
+  if (missingRequired.length > 0) {
+    throw new Error(`The wagesheet is missing required column(s): ${missingRequired.join(", ")}. Reconciliation cannot be performed safely.`);
+  }
+
   const warnings: ParseWarning[] = [];
-  if (mapping.pfAmount === undefined) warnings.push({ source: "wagesheet", message: "PF amount column was not found." });
-  if (mapping.esicAmount === undefined) warnings.push({ source: "wagesheet", message: "ESIC amount column was not found." });
 
   const employees: WagesheetEmployee[] = [];
   for (let i = headerIndex + 1; i < rows.length; i += 1) {
