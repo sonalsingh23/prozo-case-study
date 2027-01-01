@@ -42,7 +42,6 @@ export async function shutdownOcrWorkers(): Promise<void> {
   const pending = workersPromise;
   workersPromise = null;
   if (!pending) return;
-
   const workers = await pending.catch(() => []);
   availableWorkers.length = 0;
   workerWaiters.length = 0;
@@ -53,30 +52,27 @@ export async function recognizeBuffer(image: Buffer): Promise<{ text: string; co
   const worker = await acquireOcrWorker();
   try {
     const result = await worker.recognize(image);
-    return {
-      text: result.data.text ?? "",
-      confidence: result.data.confidence ?? 0,
-    };
+    return { text: result.data.text ?? "", confidence: result.data.confidence ?? 0 };
   } finally {
     releaseOcrWorker(worker);
   }
 }
 
 export async function ocrParcelImage(filePath: string): Promise<{ text: string; texts: string[]; confidence: number }> {
-  const image = sharp(filePath, { failOn: "none" });
-  const metadata = await image.metadata();
+  const metadata = await sharp(filePath, { failOn: "none" }).metadata();
   const width = metadata.width ?? 0;
   const height = metadata.height ?? 0;
   if (!width || !height) throw new Error("Could not read image dimensions");
 
   const passes: Buffer[] = [];
-  passes.push(await grayscaleCrop(filePath, 0, 0, Math.round(width * 0.72), Math.round(height * 0.42)));
-  const overlayMask = await colorMaskCrop(filePath, Math.round(width * 0.72), Math.round(height * 0.42), "overlay");
-  if (overlayMask) passes.push(overlayMask);
-  const greenMask = await colorMaskCrop(filePath, Math.round(width * 0.72), Math.round(height * 0.42), "green");
+  // Keep the high-resolution label crop, but also scan the complete frame:
+  // courier overlays are not consistently located in the upper-left corner.
+  passes.push(await grayscaleCrop(filePath, 0, 0, width, height));
+  passes.push(await colorMaskCrop(filePath, width, height, "overlay"));
+  const greenMask = await colorMaskCrop(filePath, width, height, "green");
   if (greenMask) passes.push(greenMask);
   if (height > 200) {
-    passes.push(await grayscaleCrop(filePath, 0, Math.round(height * 0.68), width, Math.round(height * 0.32)));
+    passes.push(await grayscaleCrop(filePath, 0, Math.round(height * 0.62), width, Math.max(1, height - Math.round(height * 0.62))));
   }
 
   const texts: string[] = [];
@@ -86,26 +82,15 @@ export async function ocrParcelImage(filePath: string): Promise<{ text: string; 
     if (result.text.trim()) texts.push(result.text);
     bestConfidence = Math.max(bestConfidence, result.confidence);
   }
-
-  if (!hasLikelyAwb(texts.join("\n"))) {
-    const full = await sharp(filePath).resize({ width: 1400, withoutEnlargement: true }).grayscale().normalize().png().toBuffer();
-    const result = await recognizeBuffer(full);
-    texts.push(result.text);
-    bestConfidence = Math.max(bestConfidence, result.confidence);
-  }
   return { text: texts.join("\n"), texts, confidence: bestConfidence };
-}
-
-function hasLikelyAwb(text: string): boolean {
-  return /(?:AWB|Barcode).{0,12}[A-Z0-9]{8,}/i.test(text) || /\b\d{11,16}\b/.test(text);
 }
 
 async function grayscaleCrop(filePath: string, left: number, top: number, width: number, height: number): Promise<Buffer> {
   return sharp(filePath).extract({ left, top, width: Math.max(1, width), height: Math.max(1, height) })
-    .resize({ width: 1200, withoutEnlargement: false }).grayscale().normalize().sharpen().png().toBuffer();
+    .resize({ width: 1600, withoutEnlargement: true }).grayscale().normalize().sharpen().png().toBuffer();
 }
 
-async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: number, mode: "overlay" | "green"): Promise<Buffer | null> {
+async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: number, mode: "overlay" | "green"): Promise<Buffer> {
   const { data, info } = await sharp(filePath)
     .extract({ left: 0, top: 0, width: Math.max(1, cropWidth), height: Math.max(1, cropHeight) })
     .removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -121,7 +106,10 @@ async function colorMaskCrop(filePath: string, cropWidth: number, cropHeight: nu
     if (keep) kept += 1;
     mask[i] = keep ? 0 : 255;
   }
-  if (kept < 80) return null;
+  if (kept < 80) {
+    // A blank mask wastes a full OCR pass; callers can safely omit it.
+    return Buffer.alloc(0);
+  }
   return sharp(mask, { raw: { width: info.width, height: info.height, channels: 1 } })
-    .resize({ width: 1200, withoutEnlargement: false }).png().toBuffer();
+    .resize({ width: 1600, withoutEnlargement: true }).png().toBuffer();
 }
