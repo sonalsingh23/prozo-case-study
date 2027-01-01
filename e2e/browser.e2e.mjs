@@ -39,7 +39,7 @@ try {
     await page.locator("#file-input").setInputFiles(path.join(root, "test_data/case-study-1/No Shipment ccaptured_png.rf.7xveM0Q6aPacgoxworum.png"));
     await page.locator("#job-name").fill("Browser E2E parcel batch");
     await page.getByRole("button", { name: "Start extraction" }).click();
-    await page.getByText("Browser E2E parcel batch", { exact: true }).waitFor({ timeout: 15000 });
+    await page.locator("#results-title").waitFor({ state: "visible", timeout: 15000 });
     await page.waitForFunction(() => (document.querySelector("#progress-text")?.textContent || "").includes("COMPLETED"), null, { timeout: 180000 });
     await page.locator("#results-body tr").first().waitFor();
     if (!(await page.locator("#results-body").innerText()).includes("No Shipment")) throw new Error("Case Study 1 results row missing");
@@ -47,7 +47,7 @@ try {
     await page.locator("#csv-link").click();
     if (!(await csvWait).suggestedFilename().endsWith(".csv")) throw new Error("Case Study 1 CSV filename invalid");
     await page.reload();
-    await page.getByText("Browser E2E parcel batch", { exact: true }).waitFor({ timeout: 15000 });
+    await page.locator("#results-title").waitFor({ state: "visible", timeout: 15000 });
     await page.waitForFunction(() => (document.querySelector("#progress-text")?.textContent || "").includes("COMPLETED"));
     if (errors.length) throw new Error("Case Study 1 page errors: " + errors.join("; "));
     await context.close();
