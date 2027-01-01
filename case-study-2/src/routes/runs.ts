@@ -192,8 +192,14 @@ runsRouter.get("/:id/report.xlsx", async (req, res, next) => {
     } catch {
       await writeReport(run.result, filePath);
     }
-    res.download(filePath, `ecr-verification-${run.id}.xlsx`);
+    const report = await fs.readFile(filePath);
+    res.status(200);
+    res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    res.setHeader("Content-Disposition", `attachment; filename="ecr-verification-${run.id}.xlsx"`);
+    res.setHeader("Content-Length", String(report.byteLength));
+    res.end(report);
   } catch (error) {
+    console.error("XLSX report download failed:", error);
     next(error);
   }
 });
