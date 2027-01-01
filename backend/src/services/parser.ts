@@ -103,7 +103,7 @@ function cleanAwb(value: string): string | null {
   if (cleaned.length < 8) return null;
   // Reject OCR hallucinations that are ordinary words rather than shipment IDs.
   // Supported courier IDs may contain letters, but must include a substantial numeric run.
-  if (!/\d{8,}/.test(cleaned)) return null;
+  if (!/\\d{8,}/.test(cleaned)) return null;
   if (looksLikeTimestamp(cleaned)) return null;
   if (/^(NOREAD|NULL|NONE)$/i.test(cleaned)) return null;
   return cleaned.toUpperCase();

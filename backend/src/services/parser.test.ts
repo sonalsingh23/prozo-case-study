@@ -42,13 +42,13 @@ test("parses explicit L x B x H dimensions in centimetres", () => {
 });
 
 test("rejects alphabetic OCR hallucinations as AWB values", () => {
-  const fields = parseShipmentText("AWB: FROCEOOTENID\nWeight: 0.45 kg");
+  const fields = parseShipmentText("AWB: FROCEOOTENID\\nWeight: 0.45 kg");
   assert.equal(fields.awbNumber, null);
   assert.equal(fields.weight, "0.45 kg");
 });
 
 test("parses courier overlay dimensions when the label uses compact L-H-W notation", () => {
-  const fields = parseShipmentText("Tracking No: 31049516469061\nL038XH0044XW0314 mm");
+  const fields = parseShipmentText("Tracking No: 31049516469061\\nL038XH0044XW0314 mm");
   assert.equal(fields.awbNumber, "31049516469061");
   assert.equal(fields.length, "38 mm");
   assert.equal(fields.breadth, "314 mm");
@@ -56,7 +56,7 @@ test("parses courier overlay dimensions when the label uses compact L-H-W notati
 });
 
 test("parses red and green overlay text without changing shipment values", () => {
-  const fields = parseShipmentText("AWB: 77846471776\nActual Weight: 0.45 kg\nDimensions: 23.2 x 11.9 x 12 cm");
+  const fields = parseShipmentText("AWB: 77846471776\\nActual Weight: 0.45 kg\\nDimensions: 23.2 x 11.9 x 12 cm");
   assert.deepEqual(fields, {
     awbNumber: "77846471776", weight: "0.45 kg",
     length: "23.2 cm", breadth: "11.9 cm", height: "12 cm",

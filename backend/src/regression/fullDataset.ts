@@ -16,7 +16,13 @@ assert.ok(Number.isInteger(shardIndex) && shardIndex >= 1 && shardIndex <= shard
 
 const shardFiles = files.filter((_, index) => index % shardCount === shardIndex - 1);
 assert.ok(shardFiles.length > 0, `Shard ${shardIndex}/${shardCount} unexpectedly has no images`);
-const allowed = new Set(["SUCCESS", "PARTIAL_PARCEL", "NO_PARCEL", "MULTIPLE_PARCELS", "BLOCKED_LABEL", "UNREADABLE_LABEL", "ERROR"]);\nconst overlayExpectations: Record<string, (outcome: Awaited<ReturnType<typeof processImageFile>>) => void> = {\n  "Dimensions has no LBH words_Dimensions in mm_png.rf.A6aDdlLgyOHHCkLnmfAP.png": (outcome) => { assert.ok(outcome.fields.awbNumber); assert.ok(outcome.fields.length && outcome.fields.breadth && outcome.fields.height); },\n  "Test in red color_png.rf.mhBudpH2mZ2NBKAb8Siv.png": (outcome) => { assert.equal(outcome.fields.awbNumber, "77846471776"); assert.deepEqual([outcome.fields.length, outcome.fields.breadth, outcome.fields.height], ["23.2 cm", "11.9 cm", "12 cm"]); },\n  "Shipment showing LBH values as 00_png.rf.RjUz8FS62U9fGgE7Kt4s.png": (outcome) => { assert.equal(outcome.fields.awbNumber, null, "alphabetic OCR noise must not be exported as an AWB"); },\n  "Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png": (outcome) => { assert.equal(outcome.status, "PARTIAL_PARCEL"); },\n};
+const allowed = new Set(["SUCCESS", "PARTIAL_PARCEL", "NO_PARCEL", "MULTIPLE_PARCELS", "BLOCKED_LABEL", "UNREADABLE_LABEL", "ERROR"]);
+const overlayExpectations: Record<string, (outcome: Awaited<ReturnType<typeof processImageFile>>) => void> = {
+  "Dimensions has no LBH words_Dimensions in mm_png.rf.A6aDdlLgyOHHCkLnmfAP.png": (outcome) => { assert.ok(outcome.fields.awbNumber); assert.ok(outcome.fields.length && outcome.fields.breadth && outcome.fields.height); },
+  "Test in red color_png.rf.mhBudpH2mZ2NBKAb8Siv.png": (outcome) => { assert.equal(outcome.fields.awbNumber, "77846471776"); assert.deepEqual([outcome.fields.length, outcome.fields.breadth, outcome.fields.height], ["23.2 cm", "11.9 cm", "12 cm"]); },
+  "Shipment showing LBH values as 00_png.rf.RjUz8FS62U9fGgE7Kt4s.png": (outcome) => { assert.equal(outcome.fields.awbNumber, null, "alphabetic OCR noise must not be exported as an AWB"); },
+  "Half shipment captured_png.rf.WNrelVB6aeQO3rpN0eiY.png": (outcome) => { assert.equal(outcome.status, "PARTIAL_PARCEL"); },
+};
 const counts: Record<string, number> = {};
 const failures: Array<{ file: string; error: string }> = [];
 const durations: number[] = [];
@@ -37,7 +43,8 @@ async function worker(): Promise<void> {
     try {
       const outcome = await processImageFile(path.join(root, name));
       assert.ok(allowed.has(outcome.status), `Unexpected status ${outcome.status} for ${name}`);
-      counts[outcome.status] = (counts[outcome.status] ?? 0) + 1;\n      overlayExpectations[name]?.(outcome);
+      counts[outcome.status] = (counts[outcome.status] ?? 0) + 1;
+      overlayExpectations[name]?.(outcome);
     } catch (error) {
       failures.push({ file: name, error: error instanceof Error ? error.message : String(error) });
     } finally {
