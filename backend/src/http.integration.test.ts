@@ -149,3 +149,58 @@ test("HTTP: CSV export rejects pending, processing, and failed jobs", async () =
     await fs.rm(temp, { recursive: true, force: true });
   }
 });
+
+test("HTTP: mixed valid and corrupt images each produce exactly one CSV result row", async () => {
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), "prozo-http-mixed-"));
+  const mixedPort = port + 4;
+  const mixedBase = `http://127.0.0.1:${mixedPort}`;
+  const child = spawn(process.execPath, ["--import", "tsx", "src/index.ts"], {
+    cwd: process.cwd(),
+    env: { ...process.env, PORT: String(mixedPort), UPLOAD_DIR: path.join(temp, "uploads") },
+    stdio: "ignore",
+  });
+  try {
+    for (let i = 0; i < 80; i += 1) {
+      try { if ((await fetch(`${mixedBase}/api/health`)).ok) break; } catch { /* startup */ }
+      await delay(250);
+    }
+    const good = await fs.readFile(fixturePath);
+    const response = await fetch(`${mixedBase}/api/jobs`, {
+      method: "POST",
+      body: upload([
+        { name: "valid-parcel.png", bytes: good },
+        { name: "corrupt-parcel.png", bytes: Buffer.from("not an image") },
+      ]),
+    });
+    assert.equal(response.status, 202);
+    const { jobId, totalImages } = await response.json() as { jobId: string; totalImages: number };
+    assert.equal(totalImages, 2);
+    const completed = await (async () => {
+      for (let i = 0; i < 240; i += 1) {
+        const result = await fetch(`${mixedBase}/api/jobs/${jobId}`);
+        assert.equal(result.status, 200);
+        const body = await result.json() as { job: { status: string; processedImages: number; images: Array<{fileName:string;status:string}> } };
+        if (body.job.status === "COMPLETED" || body.job.status === "FAILED") return body.job;
+        await delay(500);
+      }
+      throw new Error("Mixed-image job did not finish within 120 seconds");
+    })();
+    assert.equal(completed.status, "COMPLETED");
+    assert.equal(completed.processedImages, 2);
+    assert.equal(completed.images.length, 2);
+    assert.deepEqual(completed.images.map((image) => image.fileName).sort(), ["corrupt-parcel.png", "valid-parcel.png"]);
+    assert.equal(completed.images.find((image) => image.fileName === "corrupt-parcel.png")?.status, "ERROR");
+
+    const csvResponse = await fetch(`${mixedBase}/api/jobs/${jobId}/csv`);
+    assert.equal(csvResponse.status, 200);
+    const rows = (await csvResponse.text()).trim().split(/\r?\n/);
+    assert.equal(rows.length, 3, "CSV must contain one header plus exactly one row per uploaded image");
+    assert.equal(rows[0], "file_name,status,awb_number,weight,length,breadth,height,confidence,message");
+    assert.ok(rows.some((row) => row.startsWith("corrupt-parcel.png,ERROR,")));
+    assert.ok(rows.some((row) => row.startsWith("valid-parcel.png,NO_PARCEL,")));
+  } finally {
+    child.kill("SIGTERM");
+    await delay(300);
+    await fs.rm(temp, { recursive: true, force: true });
+  }
+});
