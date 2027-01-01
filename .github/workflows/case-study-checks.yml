@@ -28,6 +28,7 @@ jobs:
         env:
           DATABASE_URL: file:./ci.db
       - run: npm run typecheck
+      - run: npm test
 
   case-study-2:
     name: Case Study 2 - Typecheck and verification fixtures
@@ -44,5 +45,6 @@ jobs:
           cache-dependency-path: case-study-2/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - run: npm test
       - run: npm run verify-sample
       - run: npm run verify-synthetic
