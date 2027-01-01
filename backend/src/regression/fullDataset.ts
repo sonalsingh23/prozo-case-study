@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 import { processImageFile } from "../services/processor.js";
+import { shutdownOcrWorkers } from "../services/ocr.js";
 
 const root = path.resolve(process.cwd(), "../test_data/case-study-1");
 const files = (await fs.readdir(root)).filter((name) => /\.(jpe?g|png)$/i.test(name)).sort();
@@ -49,7 +50,13 @@ async function worker(): Promise<void> {
   }
 }
 
-await Promise.all(Array.from({ length: concurrency }, () => worker()));
+try {
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+} finally {
+  // Tesseract workers keep Node's event loop alive unless explicitly terminated.
+  await shutdownOcrWorkers();
+}
+
 const elapsedSeconds = (performance.now() - started) / 1000;
 const averageSeconds = durations.reduce((sum, value) => sum + value, 0) / Math.max(1, durations.length) / 1000;
 console.log(`Shard ${shardIndex}/${shardCount} status distribution:`, counts);

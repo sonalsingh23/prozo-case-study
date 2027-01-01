@@ -3,7 +3,10 @@ import sharp from "sharp";
 
 type Worker = Tesseract.Worker;
 
-const OCR_WORKER_COUNT = Math.max(1, Math.min(2, Number(process.env.OCR_WORKERS ?? 2)));
+const configuredWorkerCount = Number(process.env.OCR_WORKERS ?? 2);
+const OCR_WORKER_COUNT = Number.isFinite(configuredWorkerCount)
+  ? Math.max(1, Math.min(2, Math.floor(configuredWorkerCount)))
+  : 2;
 let workersPromise: Promise<Worker[]> | null = null;
 const availableWorkers: Worker[] = [];
 const workerWaiters: Array<(worker: Worker) => void> = [];
@@ -33,6 +36,17 @@ function releaseOcrWorker(worker: Worker): void {
   const waiter = workerWaiters.shift();
   if (waiter) waiter(worker);
   else availableWorkers.push(worker);
+}
+
+export async function shutdownOcrWorkers(): Promise<void> {
+  const pending = workersPromise;
+  workersPromise = null;
+  if (!pending) return;
+
+  const workers = await pending.catch(() => []);
+  availableWorkers.length = 0;
+  workerWaiters.length = 0;
+  await Promise.allSettled(workers.map((worker) => worker.terminate()));
 }
 
 export async function recognizeBuffer(image: Buffer): Promise<{ text: string; confidence: number }> {
