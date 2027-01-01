@@ -126,10 +126,14 @@ function renderResults() {
     chip("PF name mismatch", result.pfSummary.nameMismatch),
     chip("PF amount mismatch", result.pfSummary.amountMismatch),
     chip("PF missing", result.pfSummary.missing),
+    chip("PF unverifiable", result.pfSummary.unverifiable),
+    chip("PF ambiguous ID", result.pfSummary.ambiguousIdentifier),
     chip("ESIC matched", result.esicSummary.matched),
     chip("ESIC name mismatch", result.esicSummary.nameMismatch),
     chip("ESIC amount mismatch", result.esicSummary.amountMismatch),
     chip("ESIC missing", result.esicSummary.missing),
+    chip("ESIC unverifiable", result.esicSummary.unverifiable),
+    chip("ESIC ambiguous ID", result.esicSummary.ambiguousIdentifier),
   ].join("");
 
   const failedChecks = [...result.pfReconciliation, ...result.esicReconciliation].filter((check) => !check.ok);
