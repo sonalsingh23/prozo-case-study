@@ -68,7 +68,8 @@ export async function ocrParcelImage(filePath: string): Promise<{ text: string; 
   // Keep the high-resolution label crop, but also scan the complete frame:
   // courier overlays are not consistently located in the upper-left corner.
   passes.push(await grayscaleCrop(filePath, 0, 0, width, height));
-  passes.push(await colorMaskCrop(filePath, width, height, "overlay"));
+  const overlayMask = await colorMaskCrop(filePath, width, height, "overlay");
+  if (overlayMask.length > 0) passes.push(overlayMask);
   const greenMask = await colorMaskCrop(filePath, width, height, "green");
   if (greenMask) passes.push(greenMask);
   if (height > 200) {
