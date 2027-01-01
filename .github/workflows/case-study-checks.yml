@@ -17,13 +17,10 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: prozo_case1_test
-        ports:
-          - 5432:5432
+        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres -d prozo_case1_test"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          --health-interval 10s --health-timeout 5s --health-retries 5
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/prozo_case1_test
     defaults:
@@ -44,9 +41,14 @@ jobs:
       - run: npm run test:integration
 
   case-study-1-full-dataset:
-    name: Case Study 1 - Full 262-image regression
+    name: Case Study 1 - Full 262-image regression (shard ${{ matrix.shard }}/8)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     defaults:
       run:
         working-directory: backend
@@ -62,6 +64,10 @@ jobs:
         env:
           DATABASE_URL: file:./ci.db
       - run: npm run test:dataset
+        env:
+          DATASET_SHARD_INDEX: ${{ matrix.shard }}
+          DATASET_SHARD_COUNT: 8
+          DATASET_WORKERS: 2
 
   case-study-2:
     name: Case Study 2 - Verification and parser regressions
@@ -81,3 +87,61 @@ jobs:
       - run: npm test
       - run: npm run verify-sample
       - run: npm run verify-synthetic
+
+  case-study-2-large-scale:
+    name: Case Study 2 - Large unseen-data scale regression (1,000 employees)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: case-study-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: case-study-2/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run verify-scale
+
+  browser-e2e:
+    name: Browser E2E - Case Studies 1 and 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: prozo_case1_e2e
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d prozo_case1_e2e"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/prozo_case1_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Case Study 1 dependencies and migrate database
+        working-directory: backend
+        run: |
+          npm ci
+          npx prisma generate
+          npx prisma migrate deploy
+      - name: Install Case Study 2 dependencies
+        working-directory: case-study-2
+        run: npm ci
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm install
+      - name: Install Chromium
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium
+      - name: Run real-browser flows
+        run: node e2e/browser.e2e.mjs

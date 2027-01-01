@@ -5,7 +5,7 @@ import { Router } from "express";
 import multer from "multer";
 import { config } from "../config.js";
 import { processRun } from "../services/processor.js";
-import { toCsv } from "../services/report.js";
+import { toCsv, writeReport } from "../services/report.js";
 import { getRun, listRuns, reportPath, saveRun } from "../services/store.js";
 import type { RunRecord } from "../types.js";
 
@@ -179,12 +179,27 @@ runsRouter.get("/:id", async (req, res, next) => {
 runsRouter.get("/:id/report.xlsx", async (req, res, next) => {
   try {
     const run = await getRun(req.params.id);
-    if (!run || run.status !== "COMPLETED") {
+    if (!run || run.status !== "COMPLETED" || !run.result) {
       res.status(404).json({ error: "Report is not ready yet." });
       return;
     }
-    res.download(reportPath(run.id), `ecr-verification-${run.id}.xlsx`);
+
+    // The JSON run record is durable; rebuild the derived XLSX if it was lost or
+    // removed independently, rather than exposing a broken download link.
+    const filePath = reportPath(run.id);
+    try {
+      await fs.access(filePath);
+    } catch {
+      await writeReport(run.result, filePath);
+    }
+    const report = await fs.readFile(filePath);
+    res.status(200);
+    res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    res.setHeader("Content-Disposition", `attachment; filename="ecr-verification-${run.id}.xlsx"`);
+    res.setHeader("Content-Length", String(report.byteLength));
+    res.end(report);
   } catch (error) {
+    console.error("XLSX report download failed:", error);
     next(error);
   }
 });
@@ -192,7 +207,7 @@ runsRouter.get("/:id/report.xlsx", async (req, res, next) => {
 runsRouter.get("/:id/report.csv", async (req, res, next) => {
   try {
     const run = await getRun(req.params.id);
-    if (!run?.result) {
+    if (!run?.result || run.status !== "COMPLETED") {
       res.status(404).json({ error: "Report is not ready yet." });
       return;
     }

@@ -58,7 +58,11 @@ function buildPdf(pages: string[][]): Buffer {
 
 function people(): Person[] {
   const rows: Person[] = [];
-  for (let i = 1; i <= 80; i += 1) {
+  const count = Number(process.env.SYNTHETIC_EMPLOYEES ?? 80);
+  if (!Number.isInteger(count) || count < 80 || count > 5000) {
+    throw new Error(`SYNTHETIC_EMPLOYEES must be an integer from 80 to 5000; received ${process.env.SYNTHETIC_EMPLOYEES}`);
+  }
+  for (let i = 1; i <= count; i += 1) {
     const wages = 10000 + i * 10;
     const pf = Math.round(wages * 0.12);
     const esic = Math.round(wages * 0.0075);
@@ -129,7 +133,7 @@ async function main(): Promise<void> {
     ]);
   }
   await fs.writeFile(path.join(outDir, "esic-ecr.pdf"), buildPdf(esicPages));
-  console.log(`Wrote synthetic files to ${outDir} (${pfPages.length} PF pages, ${esicPages.length} ESIC pages)`);
+  console.log(`Wrote ${rows.length} synthetic employees to ${outDir} (${pfPages.length} PF pages, ${esicPages.length} ESIC pages)`);
 }
 
 await main();

@@ -113,7 +113,7 @@ function parseCsvText(input: string): string[][] {
 
 async function readCsv(filePath: string): Promise<string[][]> {
   const text = await fs.readFile(filePath, "utf8");
-  return parseCsvText(text.replace(/^\\uFEFF/, ""));
+  return parseCsvText(text.replace(/^\uFEFF/, ""));
 }
 
 export async function parseWagesheet(filePath: string): Promise<{ employees: WagesheetEmployee[]; warnings: ParseWarning[] }> {
