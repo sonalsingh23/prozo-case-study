@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
-    "test": "tsx --test src/services/*.test.ts"
+    "test": "tsx --test src/services/*.test.ts",
+    "test:dataset": "tsx src/regression/fullDataset.ts"
   },
   "keywords": [],
   "author": "",
