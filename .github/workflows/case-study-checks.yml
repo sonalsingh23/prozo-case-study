@@ -44,9 +44,13 @@ jobs:
       - run: npm run test:integration
 
   case-study-1-full-dataset:
-    name: Case Study 1 - Full 262-image regression
+    name: Case Study 1 - Full 262-image regression (shard ${{ matrix.shard }}/4)
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: backend
@@ -62,6 +66,10 @@ jobs:
         env:
           DATABASE_URL: file:./ci.db
       - run: npm run test:dataset
+        env:
+          DATASET_SHARD_INDEX: ${{ matrix.shard }}
+          DATASET_SHARD_COUNT: 4
+          DATASET_WORKERS: 2
 
   case-study-2:
     name: Case Study 2 - Verification and parser regressions

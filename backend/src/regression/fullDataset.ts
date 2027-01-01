@@ -8,20 +8,30 @@ const root = path.resolve(process.cwd(), "../test_data/case-study-1");
 const files = (await fs.readdir(root)).filter((name) => /\.(jpe?g|png)$/i.test(name)).sort();
 assert.equal(files.length, 262, `Expected 262 source images, found ${files.length}`);
 
+const shardCount = Number(process.env.DATASET_SHARD_COUNT ?? 1);
+const shardIndex = Number(process.env.DATASET_SHARD_INDEX ?? 1);
+assert.ok(Number.isInteger(shardCount) && shardCount >= 1 && shardCount <= 262, "DATASET_SHARD_COUNT must be an integer between 1 and 262");
+assert.ok(Number.isInteger(shardIndex) && shardIndex >= 1 && shardIndex <= shardCount, "DATASET_SHARD_INDEX must be between 1 and DATASET_SHARD_COUNT");
+
+const shardFiles = files.filter((_, index) => index % shardCount === shardIndex - 1);
+assert.ok(shardFiles.length > 0, `Shard ${shardIndex}/${shardCount} unexpectedly has no images`);
 const allowed = new Set(["SUCCESS", "PARTIAL_PARCEL", "NO_PARCEL", "MULTIPLE_PARCELS", "BLOCKED_LABEL", "UNREADABLE_LABEL", "ERROR"]);
 const counts: Record<string, number> = {};
 const failures: Array<{ file: string; error: string }> = [];
 const durations: number[] = [];
-const concurrency = Math.max(1, Math.min(2, Number(process.env.DATASET_WORKERS ?? 2)));
+const configuredWorkers = Number(process.env.DATASET_WORKERS ?? 2);
+const concurrency = Number.isFinite(configuredWorkers) ? Math.max(1, Math.min(2, Math.floor(configuredWorkers))) : 2;
 let nextIndex = 0;
 let completed = 0;
 const started = performance.now();
 
+console.log(`Starting dataset shard ${shardIndex}/${shardCount}: ${shardFiles.length} of 262 images, ${concurrency} workers`);
+
 async function worker(): Promise<void> {
   while (true) {
     const index = nextIndex++;
-    if (index >= files.length) return;
-    const name = files[index]!;
+    if (index >= shardFiles.length) return;
+    const name = shardFiles[index]!;
     const imageStarted = performance.now();
     try {
       const outcome = await processImageFile(path.join(root, name));
@@ -32,8 +42,8 @@ async function worker(): Promise<void> {
     } finally {
       durations.push(performance.now() - imageStarted);
       completed += 1;
-      if (completed % 10 === 0 || completed === files.length) {
-        console.log(`Processed ${completed}/262 in ${((performance.now() - started) / 1000).toFixed(1)}s`);
+      if (completed % 5 === 0 || completed === shardFiles.length) {
+        console.log(`Shard ${shardIndex}/${shardCount}: processed ${completed}/${shardFiles.length} in ${((performance.now() - started) / 1000).toFixed(1)}s`);
       }
     }
   }
@@ -42,10 +52,10 @@ async function worker(): Promise<void> {
 await Promise.all(Array.from({ length: concurrency }, () => worker()));
 const elapsedSeconds = (performance.now() - started) / 1000;
 const averageSeconds = durations.reduce((sum, value) => sum + value, 0) / Math.max(1, durations.length) / 1000;
-console.log("262-image status distribution:", counts);
-console.log(`Dataset duration: ${elapsedSeconds.toFixed(1)}s; average/image: ${averageSeconds.toFixed(2)}s; workers: ${concurrency}`);
+console.log(`Shard ${shardIndex}/${shardCount} status distribution:`, counts);
+console.log(`Shard duration: ${elapsedSeconds.toFixed(1)}s; average/image: ${averageSeconds.toFixed(2)}s; workers: ${concurrency}`);
 if (failures.length) {
   console.error("Dataset failures:", failures);
-  assert.equal(failures.length, 0, `${failures.length} dataset images failed processing`);
+  assert.equal(failures.length, 0, `${failures.length} images failed in shard ${shardIndex}/${shardCount}`);
 }
-assert.equal(completed, 262, `Expected 262 completed images, got ${completed}`);
+assert.equal(completed, shardFiles.length, `Expected ${shardFiles.length} completed images in shard ${shardIndex}/${shardCount}, got ${completed}`);
