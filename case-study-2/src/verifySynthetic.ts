@@ -29,4 +29,14 @@ if (result.pfSummary.amountMismatch !== 1) throw new Error(`expected 1 PF amount
 if (result.esicSummary.amountMismatch !== 1) throw new Error(`expected 1 ESIC amount mismatch, got ${result.esicSummary.amountMismatch}`);
 if (result.pfSummary.matched !== expectedEmployees - 4) throw new Error(`expected ${expectedEmployees - 4} PF matches, got ${result.pfSummary.matched}`);
 if (result.esicSummary.matched !== expectedEmployees - 5) throw new Error(`expected ${expectedEmployees - 5} ESIC matches, got ${result.esicSummary.matched}`);
+if (result.pfSummary.unverifiable !== 0 || result.pfSummary.ambiguousIdentifier !== 0) throw new Error("unexpected PF unverifiable or ambiguous identifiers");
+if (result.esicSummary.unverifiable !== 0 || result.esicSummary.ambiguousIdentifier !== 0) throw new Error("unexpected ESIC unverifiable or ambiguous identifiers");
+if (pf.reconciliation.some((check) => !check.ok)) throw new Error(`PF printed-total reconciliation failed: ${JSON.stringify(pf.reconciliation)}`);
+if (esic.reconciliation.some((check) => !check.ok)) throw new Error(`ESIC printed-total reconciliation failed: ${JSON.stringify(esic.reconciliation)}`);
+const expectedPfPages = Math.ceil((expectedEmployees - 1) / 25);
+const expectedEsicPages = Math.ceil((expectedEmployees - 2) / 25);
+const pfPages = new Set(pf.members.map((member) => member.page)).size;
+const esicPages = new Set(esic.members.map((member) => member.page)).size;
+if (pfPages !== expectedPfPages) throw new Error(`expected ${expectedPfPages} PF data pages, got ${pfPages}`);
+if (esicPages !== expectedEsicPages) throw new Error(`expected ${expectedEsicPages} ESIC data pages, got ${esicPages}`);
 console.log("Synthetic multi-page verification passed.");
