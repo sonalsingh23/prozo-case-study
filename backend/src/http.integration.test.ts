@@ -133,6 +133,8 @@ test("HTTP: CSV export rejects pending, processing, and failed jobs", async () =
       try { if ((await fetch(`${guardBase}/api/health`)).ok) break; } catch { /* startup */ }
       await delay(250);
     }
+    // Let the server's startup recovery pass finish before inserting deliberately incomplete jobs.
+    await delay(500);
     for (const status of ["PENDING", "PROCESSING", "FAILED"] as const) {
       const job = await prisma.job.create({ data: { status, totalImages: 2, processedImages: status === "PROCESSING" ? 1 : 0 } });
       created.push(job.id);

@@ -65,12 +65,31 @@ try {
     await page.getByText("Sample Aug-25", { exact: true }).waitFor({ timeout: 15000 });
     await page.waitForFunction(() => (document.querySelector("#progress-text")?.textContent || "").includes("100%"), null, { timeout: 120000 });
     await page.getByText("DINESH PRASAD", { exact: true }).waitFor({ timeout: 15000 });
-    const xlsxWait = page.waitForEvent("download");
-    await page.locator("#xlsx-link").click();
-    if (!(await xlsxWait).suggestedFilename().endsWith(".xlsx")) throw new Error("Case Study 2 XLSX filename invalid");
-    const csvWait = page.waitForEvent("download");
-    await page.locator("#csv-link").click();
-    if (!(await csvWait).suggestedFilename().endsWith(".csv")) throw new Error("Case Study 2 CSV filename invalid");
+    async function assertReportDownload(selector, extension, endpoint) {
+      const link = page.locator(selector);
+      await page.waitForFunction(({ selector, endpoint }) => {
+        const href = document.querySelector(selector)?.getAttribute("href") || "";
+        return href.includes(endpoint);
+      }, { selector, endpoint }, { timeout: 15000 });
+      const href = await link.getAttribute("href");
+      const expectedUrl = new URL(href, page.url()).href;
+      const responsePromise = page.waitForResponse(response =>
+        response.url() === expectedUrl && response.request().method() === "GET",
+        { timeout: 30000 },
+      );
+      const downloadPromise = page.waitForEvent("download", { timeout: 30000 });
+      await link.click();
+      const [responseResult, downloadResult] = await Promise.allSettled([responsePromise, downloadPromise]);
+      if (responseResult.status === "rejected") throw new Error(`Report request was not observed: ${responseResult.reason}`);
+      const response = responseResult.value;
+      if (!response.ok()) throw new Error(`Report endpoint ${endpoint} returned HTTP ${response.status()}: ${await response.text()}`);
+      if (downloadResult.status === "rejected") throw new Error(`Report endpoint returned HTTP ${response.status()} but browser did not download: ${downloadResult.reason}`);
+      if (!downloadResult.value.suggestedFilename().endsWith(extension)) {
+        throw new Error(`Case Study 2 ${extension} filename invalid: ${downloadResult.value.suggestedFilename()}`);
+      }
+    }
+    await assertReportDownload("#xlsx-link", ".xlsx", "/report.xlsx");
+    await assertReportDownload("#csv-link", ".csv", "/report.csv");
     await page.reload();
     await page.getByText("Sample Aug-25", { exact: true }).waitFor({ timeout: 15000 });
     await page.getByText("DINESH PRASAD", { exact: true }).waitFor({ timeout: 15000 });
