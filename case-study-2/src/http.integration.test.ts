@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
+import fs from "node:fs/promises";
+import path from "node:path";
 
 const port = 34179;
 const base = `http://127.0.0.1:${port}`;
