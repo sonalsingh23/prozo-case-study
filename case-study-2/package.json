@@ -8,7 +8,8 @@
     "dev": "tsx watch src/index.ts",
     "typecheck": "tsc --noEmit",
     "verify-sample": "tsx src/cli.ts --sample",
-    "verify-synthetic": "tsx src/generateSynthetic.ts && tsx src/verifySynthetic.ts && tsx src/writeSyntheticOutput.ts"
+    "verify-synthetic": "tsx src/generateSynthetic.ts && tsx src/verifySynthetic.ts && tsx src/writeSyntheticOutput.ts",
+    "test": "tsx --test src/services/*.test.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",
