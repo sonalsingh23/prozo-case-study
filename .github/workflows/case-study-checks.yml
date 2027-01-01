@@ -1,0 +1,46 @@
+name: Case study checks
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  case-study-1:
+    name: Case Study 1 - TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run typecheck
+
+  case-study-2:
+    name: Case Study 2 - Typecheck and verification fixtures
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: case-study-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: case-study-2/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run verify-sample
+      - run: npm run verify-synthetic
