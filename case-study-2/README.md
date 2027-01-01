@@ -10,10 +10,12 @@ For every wagesheet employee, separately for PF and ESIC:
 - `NAME_MISMATCH` — identifier found, but the ECR name is a different person
 - `AMOUNT_MISMATCH` — identifier and name match, but the amount differs
 - `MISSING` — the UAN or IP Number is not in the ECR
+- `UNVERIFIABLE` — a required amount or value could not be read, so a safe comparison is not possible
+- `AMBIGUOUS_IDENTIFIER` — an identifier appears more than once and cannot be safely assigned to one employee
 
 PF compares wagesheet `PF @ 12%` with the ECR `EE` share. ESIC compares wagesheet `ESIC @ 0.75%` with `IP Contribution`.
 
-The result is downloadable as Excel or CSV, with a reason on every row and summary counts.
+The result is downloadable as Excel or CSV, with a reason on every row and summary counts for matched, name mismatch, amount mismatch, missing, unverifiable, and ambiguous identifier outcomes.
 
 ## Approach
 
@@ -23,7 +25,8 @@ The identifier is the key. Name is only compared after the UAN or IP Number has 
 2. Read each ECR PDF page by page with PDF.js. Column headers are found by keywords such as `UAN`, `EE`, `IP Number`, and `IP Contribution`. Continuation pages reuse the previous header map. A line parser is used if a header cannot be recognised.
 3. Match PF by UAN and ESIC by IP Number.
 4. Compare names with documented tolerance rules.
-5. Compare amounts with a ₹1 tolerance, because EPFO and ESIC round to the rupee.
+5. Compare amounts with a ₹1 tolerance, because EPFO and ESIC round to the rupee. A missing amount is never treated as a mismatch or a match; it is marked `UNVERIFIABLE`.
+6. Duplicate UANs or IP Numbers are flagged as `AMBIGUOUS_IDENTIFIER` rather than silently trusting the first matching row.
 6. Write one spreadsheet row per employee.
 
 Processing runs on the server. The upload returns immediately, the page can be closed, and the run can be reopened later.
@@ -72,6 +75,9 @@ To generate and check a larger multi-page synthetic set:
 
 ```bash
 npm run verify-synthetic
+
+# TypeScript validation
+npm run typecheck
 ```
 
 ## Using the app

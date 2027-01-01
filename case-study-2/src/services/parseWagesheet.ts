@@ -76,12 +76,44 @@ async function readXlsx(filePath: string): Promise<string[][]> {
   return rows;
 }
 
+function parseCsvText(input: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i] ?? "";
+    if (quoted) {
+      if (ch === '"') {
+        if (input[i + 1] === '"') { field += '"'; i += 1; }
+        else quoted = false;
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+    if (ch === '"' && field.length === 0) { quoted = true; continue; }
+    if (ch === ",") { row.push(field.trim()); field = ""; continue; }
+    if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && input[i + 1] === "\n") i += 1;
+      row.push(field.trim()); field = "";
+      if (row.some((cell) => cell.length > 0)) rows.push(row);
+      row = [];
+      continue;
+    }
+    field += ch;
+  }
+
+  if (quoted) throw new Error("The wagesheet CSV contains an unclosed quoted field.");
+  row.push(field.trim());
+  if (row.some((cell) => cell.length > 0)) rows.push(row);
+  return rows;
+}
+
 async function readCsv(filePath: string): Promise<string[][]> {
   const text = await fs.readFile(filePath, "utf8");
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.split(",").map((cell) => cell.trim().replace(/^"|"$/g, "")))
-    .filter((row) => row.some((cell) => cell));
+  return parseCsvText(text.replace(/^\\uFEFF/, ""));
 }
 
 export async function parseWagesheet(filePath: string): Promise<{ employees: WagesheetEmployee[]; warnings: ParseWarning[] }> {
@@ -102,9 +134,15 @@ export async function parseWagesheet(filePath: string): Promise<{ employees: Wag
     throw new Error("The wagesheet header was not found. Expected columns such as Name, UAN, IP Number, ESIC @ 0.75%, PF @ 12%.");
   }
 
+  const missingRequired = [
+    mapping.pfAmount === undefined ? "PF amount" : null,
+    mapping.esicAmount === undefined ? "ESIC amount" : null,
+  ].filter((value): value is string => value !== null);
+  if (missingRequired.length > 0) {
+    throw new Error(`The wagesheet is missing required column(s): ${missingRequired.join(", ")}. Reconciliation cannot be performed safely.`);
+  }
+
   const warnings: ParseWarning[] = [];
-  if (mapping.pfAmount === undefined) warnings.push({ source: "wagesheet", message: "PF amount column was not found." });
-  if (mapping.esicAmount === undefined) warnings.push({ source: "wagesheet", message: "ESIC amount column was not found." });
 
   const employees: WagesheetEmployee[] = [];
   for (let i = headerIndex + 1; i < rows.length; i += 1) {
