@@ -63,7 +63,7 @@ try {
     await page.getByText("Server ready").waitFor();
     await page.getByRole("button", { name: "Use provided sample files" }).click();
     await page.getByText("Sample Aug-25", { exact: true }).waitFor({ timeout: 15000 });
-    await page.waitForFunction(() => (document.querySelector("#progress-text")?.textContent || "").includes("100%"), null, { timeout: 120000 });
+    await page.waitForFunction(() => (document.querySelector("#progress-text")?.textContent || "").includes("Completed · 100%"), null, { timeout: 120000 });
     await page.getByText("DINESH PRASAD", { exact: true }).waitFor({ timeout: 15000 });
     async function assertReportDownload(selector, extension, endpoint) {
       const link = page.locator(selector);
