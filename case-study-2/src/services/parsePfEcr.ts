@@ -115,7 +115,7 @@ export function parsePfDocument(pdf: PdfDocumentText): PfParseResult {
   const unique = new Map<string, PfMember>();
   for (const member of members) {
     if (unique.has(member.uan)) {
-      warnings.push({ source: "pf", message: `Duplicate UAN ${member.uan} found in the PF ECR. The first row was kept.` });
+      warnings.push({ source: "pf", message: `Duplicate UAN ${member.uan} found in the PF ECR. The identifier is ambiguous; automatic matching must not use either row.` });
       continue;
     }
     unique.set(member.uan, member);
