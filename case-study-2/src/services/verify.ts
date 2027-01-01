@@ -15,7 +15,7 @@ import type { EsicParseResult } from "./parseEsicEcr.js";
 import type { PfParseResult } from "./parsePfEcr.js";
 
 function emptySummary(): SummaryCounts {
-  return { matched: 0, nameMismatch: 0, amountMismatch: 0, missing: 0 };
+  return { matched: 0, nameMismatch: 0, amountMismatch: 0, missing: 0, unverifiable: 0, ambiguousIdentifier: 0 };
 }
 
 function addVerdict(summary: SummaryCounts, verdict: Verdict): void {
@@ -23,6 +23,8 @@ function addVerdict(summary: SummaryCounts, verdict: Verdict): void {
   if (verdict === "NAME_MISMATCH") summary.nameMismatch += 1;
   if (verdict === "AMOUNT_MISMATCH") summary.amountMismatch += 1;
   if (verdict === "MISSING") summary.missing += 1;
+  if (verdict === "UNVERIFIABLE") summary.unverifiable += 1;
+  if (verdict === "AMBIGUOUS_IDENTIFIER") summary.ambiguousIdentifier += 1;
 }
 
 function missingResult(identifier: string, wagesheetName: string, deducted: number | null, reason: string): AuthorityResult {
@@ -38,7 +40,8 @@ function missingResult(identifier: string, wagesheetName: string, deducted: numb
   };
 }
 
-function verifyPf(employee: WagesheetEmployee, member: PfMember | undefined): AuthorityResult {
+function verifyPf(employee: WagesheetEmployee, member: PfMember | undefined, ambiguous: boolean): AuthorityResult {
+  if (ambiguous) return { verdict: "AMBIGUOUS_IDENTIFIER", reason: `UAN ${employee.uan} occurs more than once in the PF ECR or wagesheet; automatic matching is unsafe.`, identifier: employee.uan, wagesheetName: employee.name, ecrName: member?.nameEcr ?? "", deducted: employee.pfAmount, deposited: member?.eeShare ?? null, difference: null };
   if (!employee.uan) {
     return missingResult("", employee.name, employee.pfAmount, "UAN is blank in the wagesheet, so PF cannot be matched.");
   }
@@ -53,6 +56,8 @@ function verifyPf(employee: WagesheetEmployee, member: PfMember | undefined): Au
       `UAN ${employee.uan} does not appear in the PF ECR. Deducted PF ${formatMoney(employee.pfAmount)} is not shown as deposited.`,
     );
   }
+
+  if (employee.pfAmount === null || member.eeShare === null) return { verdict: "UNVERIFIABLE", reason: "UAN and member record were found, but deducted PF or deposited EE share is unreadable/missing; amount comparison cannot be performed.", identifier: employee.uan, wagesheetName: employee.name, ecrName: member.nameEcr || member.nameUan, deducted: employee.pfAmount, deposited: member.eeShare, difference: null };
 
   const nameMatch = bestNameMatch(employee.name, [member.nameEcr, member.nameUan]);
   const deposited = member.eeShare;
@@ -100,7 +105,8 @@ function verifyPf(employee: WagesheetEmployee, member: PfMember | undefined): Au
   };
 }
 
-function verifyEsic(employee: WagesheetEmployee, member: EsicMember | undefined): AuthorityResult {
+function verifyEsic(employee: WagesheetEmployee, member: EsicMember | undefined, ambiguous: boolean): AuthorityResult {
+  if (ambiguous) return { verdict: "AMBIGUOUS_IDENTIFIER", reason: `IP Number ${employee.ipNumber} occurs more than once in the ESIC ECR or wagesheet; automatic matching is unsafe.`, identifier: employee.ipNumber, wagesheetName: employee.name, ecrName: member?.name ?? "", deducted: employee.esicAmount, deposited: member?.ipContribution ?? null, difference: null };
   if (!employee.ipNumber) {
     return missingResult("", employee.name, employee.esicAmount, "IP Number is blank in the wagesheet, so ESIC cannot be matched.");
   }
@@ -120,6 +126,8 @@ function verifyEsic(employee: WagesheetEmployee, member: EsicMember | undefined)
       `IP Number ${employee.ipNumber} does not appear in the ESIC ECR. Deducted ESIC ${formatMoney(employee.esicAmount)} is not shown as deposited.`,
     );
   }
+
+  if (employee.esicAmount === null || member.ipContribution === null) return { verdict: "UNVERIFIABLE", reason: "IP Number and member record were found, but deducted ESIC or deposited contribution is unreadable/missing; amount comparison cannot be performed.", identifier: employee.ipNumber, wagesheetName: employee.name, ecrName: member.name, deducted: employee.esicAmount, deposited: member.ipContribution, difference: null };
 
   const nameMatch = bestNameMatch(employee.name, [member.name]);
   const deposited = member.ipContribution;
@@ -175,6 +183,11 @@ export function verifyCompliance(
 ): VerificationResult {
   const pfByUan = new Map(pf.members.map((member) => [member.uan, member]));
   const esicByIp = new Map(esic.members.map((member) => [member.ipNumber, member]));
+  const duplicatePf = new Set((pf.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate UAN (\\d{12})/g)].map((m) => m[1] ?? "")));
+  const duplicateEsic = new Set((esic.warnings ?? []).flatMap((w) => [...w.message.matchAll(/Duplicate IP Number (\\d{10,17})/g)].map((m) => m[1] ?? "")));
+  const uanCounts = new Map<string, number>();
+  const ipCounts = new Map<string, number>();
+  for (const employee of employees) { if (employee.uan) uanCounts.set(employee.uan, (uanCounts.get(employee.uan) ?? 0) + 1); if (employee.ipNumber) ipCounts.set(employee.ipNumber, (ipCounts.get(employee.ipNumber) ?? 0) + 1); }
   const usedUan = new Set<string>();
   const usedIp = new Set<string>();
   const pfSummary = emptySummary();
