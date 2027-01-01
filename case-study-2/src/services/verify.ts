@@ -198,8 +198,8 @@ export function verifyCompliance(
     const esicMember = employee.ipNumber ? esicByIp.get(employee.ipNumber) : undefined;
     if (pfMember) usedUan.add(pfMember.uan);
     if (esicMember) usedIp.add(esicMember.ipNumber);
-    const pfResult = verifyPf(employee, pfMember);
-    const esicResult = verifyEsic(employee, esicMember);
+    const pfResult = verifyPf(employee, pfMember, duplicatePf.has(employee.uan) || (uanCounts.get(employee.uan) ?? 0) > 1);
+    const esicResult = verifyEsic(employee, esicMember, duplicateEsic.has(employee.ipNumber) || (ipCounts.get(employee.ipNumber) ?? 0) > 1);
     addVerdict(pfSummary, pfResult.verdict);
     addVerdict(esicSummary, esicResult.verdict);
     return {
